@@ -872,7 +872,7 @@ body.light-mode .home-content h1 .intro-text {
     align-items: center;
     flex-direction: column;
     gap: 0;
-    background: var(--bg-color);
+    background: transparent !important;
     padding-bottom: 6rem;
 }
 
@@ -3932,330 +3932,281 @@ body.light-mode .header .theme-toggle .bxs-moon {
     }
 }
 
-/* ==========================================================================
-   EXACT GLASSY INTERFACE & FIXED DOT GRID PATTERN (ZERO CURSOR MOVEMENT)
-   ========================================================================== */
 
-/* 1. Main outer housing structural positioning */
-.about-grid-container {
-    position: relative;
-    width: 100%;
-    margin-top: 3.5rem;
-    /* Generous spacing below paragraph text */
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 1;
+/* ==========================================================
+   ABOUT — OPEN EDITORIAL DESIGN
+   Same background as homepage. No boxes.
+   ========================================================== */
 
-    /* CRITICAL LOCKS: Forces the entire component wrapper to stay perfectly still */
-    transform: none !important;
-    transition: none !important;
-    perspective: none !important;
+/* Main background */
+
+#about {
+    background: transparent !important;
 }
 
-/* 2. The high-end Frosted Glass UI panel layer (STRICT MOTION DISABLE) */
-.about-grid-container .glass-card {
-    position: relative;
-    width: 100%;
-    height: 180px;
-    /* Exact modern height strip layout */
-    background: rgba(255, 255, 255, 0.01) !important;
-    /* Maximum background transparency */
-    border: 1px solid rgba(255, 255, 255, 0.08) !important;
-    /* Micro-fine crisp border line */
-    border-radius: 1.6rem !important;
-    /* */
-    overflow: hidden;
-    /* */
+/* Remove the old outer glass panel */
 
-    /* PURE GLASS BLUR CONFIGURATION */
-    backdrop-filter: blur(20px) saturate(140%) !important;
-    /* Heavy frosting diffusion melt */
-    -webkit-backdrop-filter: blur(20px) saturate(140%) !important;
+#about .about-grid-container .glass-card {
 
-    /* BRUTAL ANTI-MOTION OVERRIDES: Blocks any cursor hover scripts or animations */
-    transform: none !important;
-    will-change: auto !important;
-    transition: none !important;
-    animation: none !important;
-}
-
-/* 3. Ensure hover changes absolutely nothing */
-.about-grid-container .glass-card:hover {
-    transform: none !important;
-    background: rgba(255, 255, 255, 0.01) !important;
-    border-color: rgba(255, 255, 255, 0.08) !important;
-    box-shadow: none !important;
-}
-
-/* 4. The exact mathematical Radial Dot Grid Matrix */
-.about-grid-container .dot-grid-pattern {
-    position: absolute;
-    inset: 0;
-    /* */
-    /* Draws sharp 1.5px matrix dots spaced perfectly across 24px intervals */
-    background-image: radial-gradient(rgba(255, 255, 255, 0.221) 1.5px, transparent 1.5px) !important;
-    /* */
-    background-size: 24px 24px !important;
-    /* */
-    background-position: center center !important;
-    /* */
-    opacity: 0.85;
-    /* */
-
-    /* Fixes pattern strictly in place */
-    transform: none !important;
-}
-
-/* 5. The immersive dynamic cyan back-glow orb anchor */
-.about-grid-container .glow-orb {
-    position: absolute;
-    width: 140px;
-    /* */
-    height: 140px;
-    /* */
-    background: var(--main-color) !important;
-    /* Pulls your primary glowing cyan theme variable */
-    top: 50%;
-    /* */
-    left: 15%;
-    /* */
-    transform: translate(-50%, -50%) !important;
-    /* */
-    border-radius: 50%;
-    /* */
-    filter: blur(65px) !important;
-    /* Extreme heavy blur dispersion */
-    opacity: 0.45;
-    /* */
-    pointer-events: none;
-    /* */
-}
-
-/* 6. Linear layout angle glossy reflection flare override */
-.about-grid-container .card-glass-reflection {
-    position: absolute;
-    inset: 0;
-    /* */
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0) 60%) !important;
-    pointer-events: none;
-    /* */
-}
-
-/* ==========================================================================
-   LIGHT MODE VERIFICATION RULES (STRICT STATIC OVERRIDES)
-   ========================================================================== */
-body.light-mode .about-grid-container .glass-card {
-    background: rgba(0, 0, 0, 0.01) !important;
-    border: 1px solid rgba(0, 0, 0, 0.08) !important;
-    /* */
-    backdrop-filter: blur(20px) !important;
-    -webkit-backdrop-filter: blur(20px) !important;
-    transform: none !important;
-}
-
-body.light-mode .about-grid-container .glass-card:hover {
-    transform: none !important;
-}
-
-body.light-mode .about-grid-container .dot-grid-pattern {
-    background-image: radial-gradient(rgba(0, 0, 0, 0.12) 1.5px, transparent 1.5px) !important;
-    /* */
-    opacity: 0.7;
-    /* */
-}
-
-/* ==========================================================================
-   FIXED TOP-ICON FOUR-COLUMN UNBENDING HORIZONTAL STRIP SYSTEM
-   ========================================================================== */
-
-/* 1. Base Glass Card Layout Framework */
-.about-grid-container .glass-card {
-    position: relative;
     width: 100%;
     height: auto !important;
-    min-height: 160px !important;
-    /* Slightly taller to accommodate the top-aligned icons cleanly */
-    background: rgba(255, 255, 255, 0.01) !important;
-    /* Elegant background transparency */
-    border: 1px solid rgba(255, 255, 255, 0.07) !important;
-    /* Fine edge lines */
-    border-radius: 2rem !important;
-    /* */
-    overflow: hidden;
-    /* */
-    backdrop-filter: blur(25px) saturate(130%) !important;
-    /* Frosted visual glass melt */
-    -webkit-backdrop-filter: blur(25px) saturate(130%) !important;
+    min-height: 0 !important;
+
+    background: transparent !important;
+    background-image: none !important;
+
+    border: none !important;
+    border-radius: 0 !important;
+
+    box-shadow: none !important;
+
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+
+    overflow: visible !important;
     transform: none !important;
-    /* Locks structural elements static against script tilt bugs */
-    transition: none !important;
 }
 
-.about-grid-container .glass-card:hover {
-    transform: none !important;
+/* Remove the old decorative card background */
+
+#about .dot-grid-pattern,
+#about .glow-orb,
+#about .card-glass-reflection {
+    display: none !important;
+}
+
+/* About typography */
+
+#about .heading,
+#about .about-content h3 {
+    color: #f4f6fb !important;
+}
+
+#about .about-content p {
+    color: rgba(220, 228, 241, 0.76) !important;
+}
+
+#about .about-content p strong {
+    color: #ffffff !important;
+}
+
+/* Open statistics layout */
+
+#about .glass-card-content {
+
+    position: relative;
+
+    width: 100%;
+
+    padding: 2.5rem 0 !important;
+
+    border-top: 1px solid rgba(183, 201, 227, 0.16);
+    border-bottom: 1px solid rgba(183, 201, 227, 0.16);
+
+    pointer-events: auto !important;
+}
+
+/* Keep existing four metrics in one row */
+
+#about .metrics-horizontal-strip {
+
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+
+    justify-content: space-between !important;
+    align-items: center !important;
+
+    width: 100%;
+    gap: 0 !important;
+}
+
+/* No individual metric cards */
+
+#about .metric-item-box {
+
+    position: relative;
+
+    display: flex !important;
+    flex: 1;
+
+    flex-direction: column !important;
+    align-items: center !important;
+
+    text-align: center !important;
+
+    padding: 1.2rem 0.8rem !important;
+
+    gap: 0.7rem !important;
+
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+
+    border-radius: 0 !important;
+
+    transition:
+        transform 350ms cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 350ms ease !important;
+}
+
+/* Fine vertical dividers */
+
+#about .metric-item-box:not(:last-child)::after {
+
+    content: "";
+
+    position: absolute;
+
+    right: 0;
+    top: 15%;
+
+    width: 1px;
+    height: 70%;
+
+    background:
+        linear-gradient(to bottom,
+            transparent,
+            rgba(183, 201, 227, 0.23),
+            transparent);
+}
+
+/* Existing icons */
+
+#about .metric-icon-top i {
+
+    font-size: 2.4rem !important;
+
+    color: #dce6f5 !important;
+
+    filter:
+        drop-shadow(0 2px 8px rgba(220, 235, 255, 0.13)) !important;
+
+    transition:
+        transform 350ms ease,
+        filter 350ms ease !important;
+}
+
+/* Existing numbers */
+
+#about .metric-number {
+
+    font-size: 3rem !important;
+
+    font-weight: 600 !important;
+
+    letter-spacing: -1px;
+
+    line-height: 1;
+
+    color: #f1f4fa !important;
+
+    font-variant-numeric: tabular-nums;
+}
+
+/* Existing labels */
+
+#about .metric-label {
+
+    font-size: 0.95rem !important;
+
+    font-weight: 400 !important;
+
+    color: rgba(190, 203, 222, 0.72) !important;
+
+    letter-spacing: 0.07em;
+
+    line-height: 1.5 !important;
+
+    text-transform: uppercase;
+}
+
+/* Gentle hover */
+
+#about .metric-item-box:hover {
+
+    transform: translateY(-3px);
+
+    background: transparent !important;
+
     box-shadow: none !important;
 }
 
-/* 2. Full Width Content Plate Positioning */
-.about-grid-container .glass-card-content {
-    position: relative;
-    width: 100%;
-    padding: 3rem 2.5rem !important;
-    /* Balanced side clearance spaces */
-    display: flex !important;
-    justify-content: center !important;
-    align-items: center !important;
-    z-index: 5;
-    pointer-events: none;
-    /* */
+#about .metric-item-box:hover .metric-icon-top i {
+
+    transform: translateY(-2px);
+
+    filter:
+        drop-shadow(0 3px 10px rgba(220, 235, 255, 0.3)) !important;
 }
 
-/* 3. Strict Horizontal Alignment Track (Guarantees Row View Everywhere) */
-.glass-card-content .metrics-horizontal-strip {
-    display: flex !important;
-    flex-direction: row !important;
-    /* Solid straight line configuration */
-    flex-wrap: nowrap !important;
-    /* ENTIRELY PREVENTS WRAPPING ON ALL PHONES */
-    justify-content: space-between !important;
-    align-items: flex-start !important;
-    /* Top aligns headers to keep boxes balanced */
-    width: 100%;
-    gap: 1.5rem !important;
-    /* Grid spacing safety gutter gaps */
+/* Light mode */
+
+body.light-mode #about .heading,
+body.light-mode #about .about-content h3 {
+    color: #111827 !important;
 }
 
-/* 4. Vertical Item Content Alignment Stack (Icon over Number over Label) */
-.metrics-horizontal-strip .metric-item-box {
-    display: flex !important;
-    flex-direction: column !important;
-    /* Stacks the content components cleanly */
-    align-items: center !important;
-    /* Center-aligns icons and texts in the column */
-    text-align: center !important;
-    /* Centers wrapped text strings perfectly */
-    flex: 1;
-    /* Assigns even width spacing distribution across all 4 boxes */
-    gap: 0.6rem !important;
-    /* Tiny visual spacing steps between components */
+body.light-mode #about .about-content p {
+    color: #667085 !important;
 }
 
-/* Icon Design Parameters on Top */
-.metric-item-box .metric-icon-top i {
-    font-size: 2.5rem !important;
-    color: var(--main-color) !important;
-    /* Brand theme synchronized highlights */
-    filter: drop-shadow(0 0 6px rgba(230, 241, 255, 0.2)) !important;
-    opacity: 0.9;
+body.light-mode #about .about-content p strong {
+    color: #111827 !important;
 }
 
-.metric-item-box .metric-text-stack {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.2rem;
+body.light-mode #about .glass-card-content {
+    border-color: rgba(0, 0, 0, 0.12);
 }
 
-/* Big Numeric Metric Values */
-.metric-text-stack .metric-number {
-    font-size: 2.8rem !important;
-    font-weight: 800 !important;
-    /* Crisp bold styling emphasis */
-    color: #ffffff !important;
-    line-height: 1;
+body.light-mode #about .metric-number {
+    color: #111827 !important;
 }
 
-/* Smaller Descriptions (Handles the Wrapping Fix perfectly) */
-.metric-text-stack .metric-label {
-    font-size: 1.1rem !important;
-    font-weight: 400 !important;
-    /* Clean readable label weight */
-    color: var(--text-color) !important;
-    /* Muted corporate grey */
-    line-height: 1.3 !important;
-    text-transform: uppercase;
-    letter-spacing: 0.3px;
-
-    /* THE TRUNCATION FIX: Allows words to split onto multiple lines instead of running off-screen */
-    white-space: normal !important;
-    word-break: keep-all !important;
-    /* Keeps whole words solid without weird mid-letter syllable breaking */
+body.light-mode #about .metric-label {
+    color: #667085 !important;
 }
 
-/* ==========================================================================
-   LIGHT MODE VERIFICATION RULES
-   ========================================================================== */
-body.light-mode .metric-text-stack .metric-number {
-    color: #000000 !important;
-}
-
-body.light-mode .metric-text-stack .metric-label {
-    color: #555555 !important;
-}
-
-body.light-mode .metric-item-box .metric-icon-top i {
-    color: #000000 !important;
+body.light-mode #about .metric-icon-top i {
+    color: #263449 !important;
     filter: none !important;
 }
 
-body.light-mode .about-grid-container .glass-card {
-    background: rgba(0, 0, 0, 0.01) !important;
-    border-color: rgba(0, 0, 0, 0.08) !important;
+body.light-mode #about .metric-item-box:not(:last-child)::after {
+    background:
+        linear-gradient(to bottom,
+            transparent,
+            rgba(0, 0, 0, 0.17),
+            transparent);
 }
 
-/* ==========================================================================
-   FLUID MOBILE SCALING OVERRIDE (Ensures perfect Left-To-Right Fit)
-   ========================================================================== */
-/* ==========================================================================
-   FLUID MOBILE SCALING OVERRIDE (TIGHTER HEIGHT + LARGER ROW-LOCKED TEXT)
-   ========================================================================== */
+/* Mobile adjustments */
+
 @media (max-width: 520px) {
 
-    /* 1. Shrink the box height to eliminate the empty space at the bottom */
-    .about-grid-container .glass-card {
-        min-height: 115px !important;
-        /* Collapses the container tight around the content */
+    #about .glass-card-content {
+        padding: 1.8rem 0 !important;
     }
 
-    /* 2. Reduce top/bottom padding to kill empty space; trim side padding for width */
-    .about-grid-container .glass-card-content {
-        padding: 1.4rem 0.5rem !important;
+    #about .metric-item-box {
+        padding: 0.8rem 0.2rem !important;
+        gap: 0.5rem !important;
     }
 
-    /* 3. Ultra-tight gap bounds to keep all 4 elements locked horizontally */
-    .glass-card-content .metrics-horizontal-strip {
-        gap: 0.3rem !important;
+    #about .metric-icon-top i {
+        font-size: 1.9rem !important;
     }
 
-    .metrics-horizontal-strip .metric-item-box {
-        gap: 0.3rem !important;
+    #about .metric-number {
+        font-size: 2.2rem !important;
     }
 
-    /* 4. INCREASE VISUAL SIZES (Noticeably larger text and graphics) */
-    .metric-item-box .metric-icon-top i {
-        font-size: 2.1rem !important;
-        /* Increased from 1.8rem for high visibility */
-    }
-
-    .metric-text-stack .metric-number {
-        font-size: 2.3rem !important;
-        /* Increased from 1.8rem to stand out boldly */
-    }
-
-    .metric-text-stack .metric-label {
-        font-size: 0.85rem !important;
-        /* Increased from 0.75rem for crisp legibility */
-        line-height: 1.2 !important;
-        /* Tight stacked row alignment layout spacing */
-        letter-spacing: -0.3px;
-        /* Micro-tracking prevents columns from spilling over boundaries */
+    #about .metric-label {
+        font-size: 0.8rem !important;
+        letter-spacing: 0;
     }
 }
 
-/* ==========================================================================
-   SHARED BACKGROUND MATRIX DOTS (APPLIES TO TECH STACK & ALL PROJECT SECTIONS)
-   ========================================================================== */
 
 /* 1. Universal Glass Container Backdrop Layout */
 .skills-matrix-container {
@@ -4646,5 +4597,2594 @@ body.light-mode .skills-glass-overlay-card {
         50% {
             opacity: 0.8;
         }
+    }
+}
+
+
+/* ============================================================
+   AARJAN ADHIKARI — FINAL PREMIUM GLASS MATERIAL
+   Reference-matched corner reflections
+   No layout, sizing or positioning changes
+   ============================================================ */
+
+:root {
+    --glass-border: rgba(173, 192, 220, 0.21);
+
+    --glass-corner-surface:
+        radial-gradient(ellipse 75% 115% at 2% 0%,
+            rgba(255, 255, 255, 0.27) 0%,
+            rgba(225, 237, 255, 0.12) 9%,
+            rgba(190, 210, 240, 0.045) 24%,
+            transparent 48%),
+        radial-gradient(ellipse 75% 115% at 100% 100%,
+            rgba(190, 211, 242, 0.21) 0%,
+            rgba(170, 195, 230, 0.085) 12%,
+            rgba(155, 180, 215, 0.025) 26%,
+            transparent 49%),
+        linear-gradient(135deg,
+            rgba(35, 49, 69, 0.32) 0%,
+            transparent 36%,
+            rgba(0, 0, 0, 0.20) 76%,
+            rgba(22, 34, 51, 0.25) 100%),
+        linear-gradient(180deg,
+            #121b2a 0%,
+            #080d16 48%,
+            #03060c 100%);
+}
+
+
+/* ============================================================
+   1. SAME GLASS MATERIAL FOR ALL HOMEPAGE ELEMENTS
+   ============================================================ */
+
+body:not(.light-mode) .header .navbar,
+body:not(.light-mode) #theme-toggle,
+body:not(.light-mode) .home-content .btn-box .btn,
+body:not(.light-mode) .home-sci a.download-resume,
+body:not(.light-mode) .home-sci a:not(.download-resume) {
+
+    background-color: #080d16 !important;
+
+    background-image: var(--glass-corner-surface) !important;
+
+    border: 1px solid var(--glass-border) !important;
+
+    box-shadow:
+        0 8px 22px rgba(0, 0, 0, 0.43),
+        0 2px 5px rgba(0, 0, 0, 0.25),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.025) !important;
+
+    backdrop-filter: blur(24px) saturate(135%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(135%) !important;
+}
+
+
+/* ============================================================
+   2. NAVBAR — DARK SMOKED GLASS
+   ============================================================ */
+
+body:not(.light-mode) .header .navbar {
+    border-color: rgba(173, 192, 220, 0.20) !important;
+
+    box-shadow:
+        0 9px 25px rgba(0, 0, 0, 0.40),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.025) !important;
+}
+
+
+/* ============================================================
+   3. THEME TOGGLE — PRESERVE THE ORIGINAL SLIDER
+   ============================================================ */
+
+body:not(.light-mode) #theme-toggle {
+    border-color: rgba(182, 201, 230, 0.25) !important;
+
+    box-shadow:
+        0 7px 19px rgba(0, 0, 0, 0.48),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.025) !important;
+}
+
+
+/* Reflective white slider surface.
+   Its original width, height and position are untouched. */
+
+#theme-toggle::before {
+    background: linear-gradient(145deg,
+            #ffffff 0%,
+            #f5f6f9 53%,
+            #d4dbe5 100%) !important;
+
+    box-shadow:
+        0 2px 5px rgba(0, 0, 0, 0.40),
+        inset 0 1px 2px rgba(255, 255, 255, 0.95),
+        inset 0 -2px 4px rgba(110, 125, 145, 0.20) !important;
+}
+
+
+/* ============================================================
+   4. LET'S TALK + PROJECTS
+   ============================================================ */
+
+body:not(.light-mode) .home-content .btn-box .btn {
+    color: #f1f4fa !important;
+
+    border-color: rgba(183, 201, 227, 0.23) !important;
+
+    box-shadow:
+        0 7px 19px rgba(0, 0, 0, 0.42),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.025) !important;
+}
+
+
+/* ============================================================
+   5. DOWNLOAD RÉSUMÉ
+   ============================================================ */
+
+body:not(.light-mode) .home-sci a.download-resume {
+    color: #f1f4fa !important;
+
+    border-color: rgba(183, 201, 227, 0.23) !important;
+
+    box-shadow:
+        0 7px 19px rgba(0, 0, 0, 0.42),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.025) !important;
+}
+
+
+/* ============================================================
+   6. SOCIAL MEDIA CIRCLES
+   ============================================================ */
+
+body:not(.light-mode) .home-sci a:not(.download-resume) {
+    color: #f4f6fb !important;
+
+    border-color: rgba(183, 201, 227, 0.23) !important;
+
+    box-shadow:
+        0 5px 14px rgba(0, 0, 0, 0.42),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.025) !important;
+}
+
+body:not(.light-mode) .home-sci a:not(.download-resume) i {
+    color: #f4f6fb !important;
+}
+
+
+/* ============================================================
+   7. KEEP THE SAME MATERIAL ON HOVER
+   NO BRIGHT WHITE BORDER TRANSFORMATION
+   ============================================================ */
+
+body:not(.light-mode) .home-content .btn-box .btn:hover,
+body:not(.light-mode) .home-sci a.download-resume:hover,
+body:not(.light-mode) .home-sci a:not(.download-resume):hover {
+
+    background-color: #080d16 !important;
+
+    background-image: var(--glass-corner-surface) !important;
+
+    border-color: rgba(183, 201, 227, 0.23) !important;
+
+    color: #ffffff !important;
+
+    box-shadow:
+        0 7px 19px rgba(0, 0, 0, 0.42),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.025) !important;
+}
+
+
+/* ============================================================
+   8. LIGHT MODE — LEAVE EXISTING LIGHT THEME IN CONTROL
+   ============================================================ */
+
+body.light-mode .header .navbar,
+body.light-mode #theme-toggle,
+body.light-mode .home-content .btn-box .btn,
+body.light-mode .home-sci a.download-resume,
+body.light-mode .home-sci a:not(.download-resume) {
+
+    background-image: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+
+/* ==========================================================
+   AARJAN ADHIKARI — REFERENCE COLOR MATCH
+   Near-black center + dark navy edge illumination
+   ========================================================== */
+
+:root {
+    --bg-color: #010206;
+    --second-bg-color: #010206;
+
+    /* Shared smoked-glass surface for every homepage control */
+    --reference-glass:
+        radial-gradient(ellipse 68% 105% at 0% 0%,
+            rgba(248, 250, 255, 0.37) 0%,
+            rgba(211, 224, 245, 0.17) 10%,
+            rgba(150, 173, 209, 0.055) 25%,
+            transparent 49%),
+        radial-gradient(ellipse 70% 105% at 100% 100%,
+            rgba(186, 208, 240, 0.23) 0%,
+            rgba(150, 175, 215, 0.085) 13%,
+            transparent 45%),
+        linear-gradient(145deg,
+            #142033 0%,
+            #080d16 37%,
+            #02050a 75%,
+            #0e1928 100%);
+}
+
+
+/* ==========================================================
+   1. EXACT REFERENCE-INSPIRED PAGE BACKGROUND
+   ========================================================== */
+
+body:not(.light-mode) {
+    background-color: #010206 !important;
+
+    background-image:
+        /* Upper-left navy illumination */
+        radial-gradient(ellipse 53% 35% at 0% 14%,
+            rgba(12, 24, 42, 0.86) 0%,
+            rgba(8, 17, 30, 0.58) 36%,
+            rgba(3, 8, 15, 0.12) 72%,
+            transparent 100%),
+
+        /* Upper-right navy illumination */
+        radial-gradient(ellipse 53% 36% at 100% 15%,
+            rgba(13, 27, 47, 0.88) 0%,
+            rgba(7, 16, 29, 0.54) 38%,
+            rgba(3, 8, 15, 0.12) 73%,
+            transparent 100%),
+
+        /* Subtle lower-left illumination */
+        radial-gradient(ellipse 48% 34% at 0% 74%,
+            rgba(9, 20, 36, 0.60) 0%,
+            rgba(4, 10, 19, 0.30) 48%,
+            transparent 100%),
+
+        /* Lower-right navy illumination */
+        radial-gradient(ellipse 55% 43% at 100% 94%,
+            rgba(14, 28, 48, 0.85) 0%,
+            rgba(7, 16, 29, 0.52) 39%,
+            rgba(3, 7, 14, 0.13) 76%,
+            transparent 100%),
+
+        linear-gradient(180deg,
+            #010206 0%,
+            #010206 100%) !important;
+
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+    background-size: 100% 100% !important;
+}
+
+
+/* Let the real page background show through the homepage */
+body:not(.light-mode) .home {
+    background: transparent !important;
+}
+
+
+/* ==========================================================
+   2. SHARED GLASS MATERIAL
+   Navbar, CTA buttons, resume, social circles, toggle
+   ========================================================== */
+
+body:not(.light-mode) .header .navbar,
+body:not(.light-mode) #theme-toggle,
+body:not(.light-mode) .home-content .btn-box .btn,
+body:not(.light-mode) .home-sci a.download-resume,
+body:not(.light-mode) .home-sci a:not(.download-resume) {
+
+    background-color: #080d16 !important;
+    background-image: var(--reference-glass) !important;
+
+    border: 1px solid rgba(159, 180, 211, 0.22) !important;
+
+    box-shadow:
+        0 8px 21px rgba(0, 0, 0, 0.48),
+        0 2px 5px rgba(0, 0, 0, 0.22),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.025) !important;
+
+    backdrop-filter: blur(24px) saturate(135%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(135%) !important;
+}
+
+
+/* ==========================================================
+   3. NAVBAR
+   Keep its original geometry and typography
+   ========================================================== */
+
+body:not(.light-mode) .header .navbar {
+    border-color: rgba(159, 180, 211, 0.20) !important;
+
+    box-shadow:
+        0 9px 25px rgba(0, 0, 0, 0.43),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.025) !important;
+}
+
+
+/* Remove previous full-width shine overlays */
+.header .navbar::before,
+.header .navbar::after {
+    display: none !important;
+    content: none !important;
+}
+
+
+/* ==========================================================
+   4. THEME TOGGLE
+   Keep the original white circular slider
+   ========================================================== */
+
+body:not(.light-mode) #theme-toggle {
+    border-color: rgba(175, 194, 224, 0.25) !important;
+
+    box-shadow:
+        0 7px 18px rgba(0, 0, 0, 0.48),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.025) !important;
+}
+
+/* Glossy white slider */
+#theme-toggle::before {
+    background: linear-gradient(145deg,
+            #ffffff 0%,
+            #f5f6f9 55%,
+            #d1d9e5 100%) !important;
+
+    box-shadow:
+        0 2px 5px rgba(0, 0, 0, 0.42),
+        inset 0 1px 2px rgba(255, 255, 255, 0.98),
+        inset 0 -2px 4px rgba(110, 125, 145, 0.22) !important;
+}
+
+
+/* ==========================================================
+   5. LET'S TALK + PROJECTS
+   ========================================================== */
+
+body:not(.light-mode) .home-content .btn-box .btn {
+    color: #f1f3f8 !important;
+}
+
+
+/* ==========================================================
+   6. DOWNLOAD RÉSUMÉ
+   ========================================================== */
+
+body:not(.light-mode) .home-sci a.download-resume {
+    color: #f1f3f8 !important;
+}
+
+
+/* ==========================================================
+   7. SOCIAL MEDIA CIRCLES
+   ========================================================== */
+
+body:not(.light-mode) .home-sci a:not(.download-resume),
+body:not(.light-mode) .home-sci a:not(.download-resume) i {
+    color: #f1f3f8 !important;
+}
+
+
+/* ==========================================================
+   8. HOVER — PRESERVE THE SAME GLASS APPEARANCE
+   ========================================================== */
+
+body:not(.light-mode) .home-content .btn-box .btn:hover,
+body:not(.light-mode) .home-sci a.download-resume:hover,
+body:not(.light-mode) .home-sci a:not(.download-resume):hover {
+
+    background-color: #080d16 !important;
+    background-image: var(--reference-glass) !important;
+
+    border-color: rgba(159, 180, 211, 0.22) !important;
+
+    box-shadow:
+        0 8px 21px rgba(0, 0, 0, 0.48),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.025) !important;
+
+    color: #ffffff !important;
+}
+
+
+/* ==========================================================
+   9. LIGHT MODE — PRESERVE EXISTING LIGHT THEME
+   ========================================================== */
+
+body.light-mode {
+    background-image: none !important;
+}
+
+body.light-mode .header .navbar,
+body.light-mode #theme-toggle,
+body.light-mode .home-content .btn-box .btn,
+body.light-mode .home-sci a.download-resume,
+body.light-mode .home-sci a:not(.download-resume) {
+    background-image: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+/* Remove homepage background reveal sweep */
+#home>.animate.home-img {
+    display: none !important;
+    animation: none !important;
+}
+
+
+/* ==========================================================
+   HOMEPAGE — CLEAN CONTENT REVEAL
+   Remove opaque black overlays, retain sequential animation
+   ========================================================== */
+
+/* Remove the black reveal rectangles on the homepage only */
+#home .animate:not(.scroll) {
+    display: none !important;
+    animation: none !important;
+}
+
+/* Reveal actual content instead of revealing it behind a block */
+
+
+/* SLOW, SMOOTH HOMEPAGE REVEAL — NO BLUR */
+
+@keyframes cleanHomeReveal {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+#home.show-animate .home-content h1,
+#home.show-animate .home-content .text-animate,
+#home.show-animate .home-content>p,
+#home.show-animate .home-content .btn-box,
+#home.show-animate .home-sci {
+    animation: cleanHomeReveal 4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+#home .home-content h1 {
+    animation-delay: 0.1s;
+}
+
+#home .home-content .text-animate {
+    animation-delay: 0.2s;
+}
+
+#home .home-content>p {
+    animation-delay: 0.3s;
+}
+
+#home .home-content .btn-box {
+    animation-delay: 0.4s;
+}
+
+#home .home-sci {
+    animation-delay: 0.5s;
+}
+
+@keyframes cleanHomeReveal {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+
+/* ==========================================================
+   PREMIUM HOVER — LET'S TALK / PROJECTS / RESUME
+   ========================================================== */
+
+#home .home-content .btn-box .btn,
+#home .home-sci a.download-resume {
+
+    transition:
+        transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1),
+        box-shadow 220ms ease,
+        filter 220ms ease,
+        background 220ms ease,
+        border-color 220ms ease !important;
+
+    transform-origin: center;
+    will-change: transform;
+}
+
+/* Subtle lift and depth */
+
+#home .home-content .btn-box .btn:hover,
+#home .home-sci a.download-resume:hover {
+
+    transform: translateY(-3px) scale(1.015) !important;
+
+    filter: brightness(1.09);
+
+    box-shadow:
+        0 12px 25px rgba(0, 0, 0, 0.42),
+        0 3px 10px rgba(190, 210, 240, 0.12),
+        inset 0 1px 2px rgba(255, 255, 255, 0.18) !important;
+}
+
+/* Press feedback */
+
+#home .home-content .btn-box .btn:active,
+#home .home-sci a.download-resume:active {
+
+    transform: translateY(-1px) scale(0.99) !important;
+}
+
+
+/* ==========================================================
+   SOCIAL ICONS — INDIVIDUAL MICRO INTERACTION
+   ========================================================== */
+
+#home .home-sci a:not(.download-resume) {
+
+    transition:
+        transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1),
+        box-shadow 220ms ease,
+        filter 220ms ease !important;
+
+    transform-origin: center;
+    will-change: transform;
+}
+
+#home .home-sci a:not(.download-resume):hover {
+
+    transform: translateY(-4px) scale(1.07) !important;
+
+    filter: brightness(1.12);
+
+    box-shadow:
+        0 10px 20px rgba(0, 0, 0, 0.48),
+        0 2px 9px rgba(195, 215, 245, 0.15),
+        inset 0 1px 2px rgba(255, 255, 255, 0.18) !important;
+}
+
+/* Icon itself responds gently */
+
+#home .home-sci a:not(.download-resume) i {
+    transition: transform 220ms ease !important;
+}
+
+#home .home-sci a:not(.download-resume):hover i {
+    transform: scale(1.06);
+}
+
+#home .home-sci a:not(.download-resume):active {
+    transform: scale(0.96) !important;
+}
+
+
+/* ==========================================================
+   KEYBOARD ACCESSIBILITY
+   ========================================================== */
+
+#home .home-content .btn-box .btn:focus-visible,
+#home .home-sci a:focus-visible {
+    outline: 2px solid rgba(220, 230, 245, 0.8) !important;
+    outline-offset: 4px;
+}
+
+
+/* ==========================================================
+   REDUCED MOTION ACCESSIBILITY
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #home .home-content h1,
+    #home .home-content .text-animate,
+    #home .home-content>p,
+    #home .home-content .btn-box,
+    #home .home-sci {
+        animation: none !important;
+        opacity: 1 !important;
+        filter: none !important;
+    }
+
+    #home .home-content .btn-box .btn,
+    #home .home-sci a {
+        transition: none !important;
+    }
+}
+
+
+/* ==========================================================
+   ABOUT — CREDENTIAL MEDAL IMAGE
+   ========================================================== */
+
+#about .about-credentials {
+    width: 100%;
+    max-width: 80rem;
+    margin: 1.6rem auto 0;
+    text-align: center;
+}
+
+#about .credentials-label {
+    display: block;
+    margin-bottom: 0.65rem;
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    color: rgba(205, 216, 232, 0.65);
+}
+
+#about .credential-medal {
+    display: block;
+    width: min(20rem, 64vw);
+    margin: 1.4rem auto 0;
+}
+
+#about .credential-medal-image {
+    display: block;
+    visibility: visible;
+    opacity: 1;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    position: static;
+    border: 0;
+    border-radius: 0;
+    margin: 0 auto;
+}
+
+body.light-mode #about .credentials-label {
+    color: rgba(0, 0, 0, 0.55);
+}
+
+/* ==========================================
+   ABOUT PAGE — SAME HOMEPAGE REVEAL
+========================================== */
+
+#about .heading,
+#about .about-content>h3,
+#about .about-content>p,
+#about .about-credentials {
+    opacity: 0;
+    transform: translateY(22px);
+}
+
+#about.show-animate .heading,
+#about.show-animate .about-content>h3,
+#about.show-animate .about-content>p,
+#about.show-animate .about-credentials {
+
+    animation: cleanHomeReveal 4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+#about.show-animate .heading {
+    animation-delay: 0.1s;
+}
+
+#about.show-animate .about-content>h3 {
+    animation-delay: 0.2s;
+}
+
+#about.show-animate .about-content>p {
+    animation-delay: 0.3s;
+}
+
+#about.show-animate .about-credentials {
+    animation-delay: 0.4s;
+}
+
+/* REMOVE ONLY PROJECT DOT BACKGROUND */
+#projects .dot-grid-pattern {
+    display: none !important;
+}
+
+/* ==========================================================
+   PROJECTS — EXACT HOMEPAGE MATCH, NO BLACK SWEEP, NO BLOOM
+   ========================================================== */
+
+/* Let the shared body background show through */
+#projects {
+    background: transparent !important;
+    background-image: none !important;
+}
+
+/* Remove decorative overlays & any black sweep overlays inside #projects */
+#projects .dot-grid-pattern,
+#projects .glow-orb,
+#projects .card-glass-reflection,
+#projects .animate,
+#projects .animate.scroll {
+    display: none !important;
+    animation: none !important;
+    transition: none !important;
+}
+
+/* Outer container board */
+#projects>.projects-container.skills-matrix-container {
+    display: block !important;
+    background: transparent !important;
+    background-image: none !important;
+    border: 0.2rem solid var(--main-color) !important;
+    border-radius: 2.1rem !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+}
+
+/* Inner content uses exact same page background */
+#projects .project-card.skills-glass-overlay-card {
+    position: relative !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    border-radius: 2rem !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    padding: 2.5rem !important;
+}
+
+#projects .project-card hr {
+    display: block !important;
+}
+
+/* Centred heading */
+#projects>.heading {
+    display: block !important;
+    position: relative !important;
+    width: 100% !important;
+    left: auto !important;
+    right: auto !important;
+    margin: 0 auto 3rem !important;
+    text-align: center !important;
+    transform: none !important;
+}
+
+/* Exact same reveal animation as #home (cleanHomeReveal) */
+#projects>.heading,
+#projects>.projects-container {
+    opacity: 0;
+    transform: translateY(22px);
+}
+
+#projects.show-animate>.heading {
+    animation: cleanHomeReveal 4s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: 0.1s;
+}
+
+#projects.show-animate>.projects-container {
+    animation: cleanHomeReveal 4s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: 0.2s;
+}
+
+/* Single-line button text & exact homepage smoked-glass material */
+#projects a.project-btn {
+    display: inline-flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: auto !important;
+    min-width: 14.5rem !important;
+    height: 5rem !important;
+
+    padding: 0 1.8rem !important;
+    gap: 0.6rem !important;
+
+    border-radius: 3rem !important;
+
+    font-size: 1.65rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.04rem !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+
+    text-decoration: none !important;
+    position: relative !important;
+    overflow: hidden !important;
+
+    transform-origin: center !important;
+    will-change: transform;
+    transform: translateY(0) !important;
+    filter: none !important;
+    transition: transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1) !important;
+}
+
+#projects a.project-btn span,
+#projects a.project-btn i {
+    display: inline-flex !important;
+    align-items: center !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    margin: 0 !important;
+    color: inherit !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+}
+
+#projects a.project-btn i {
+    font-size: 1.85rem !important;
+}
+
+#projects a.project-btn .custom-arrow {
+    transform: rotate(45deg) !important;
+    font-size: 1.75rem !important;
+}
+
+#projects a.project-btn::before {
+    content: none !important;
+    display: none !important;
+}
+
+/* Dark mode: exact shared smoked-glass surface */
+body:not(.light-mode) #projects a.project-btn {
+    background-color: #080d16 !important;
+    background-image: var(--reference-glass) !important;
+    color: #f1f3f8 !important;
+    border: 1px solid rgba(159, 180, 211, 0.22) !important;
+    box-shadow:
+        0 8px 21px rgba(0, 0, 0, 0.48),
+        0 2px 5px rgba(0, 0, 0, 0.22),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.025) !important;
+    backdrop-filter: blur(24px) saturate(135%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(135%) !important;
+}
+
+/* Hover: ONLY uplift — bloom, brightness, glow, and scale completely removed */
+body:not(.light-mode) #projects a.project-btn:hover {
+    transform: translateY(-3px) !important;
+    filter: none !important;
+    background-color: #080d16 !important;
+    background-image: var(--reference-glass) !important;
+    color: #f1f3f8 !important;
+    border-color: rgba(159, 180, 211, 0.22) !important;
+    box-shadow:
+        0 8px 21px rgba(0, 0, 0, 0.48),
+        0 2px 5px rgba(0, 0, 0, 0.22),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.025) !important;
+}
+
+#projects a.project-btn:active {
+    transform: translateY(-1px) !important;
+}
+
+/* Light mode: pure uplift only */
+body.light-mode #projects a.project-btn {
+    background: #000000 !important;
+    background-image: none !important;
+    color: #ffffff !important;
+    border: 1px solid #000000 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+body.light-mode #projects a.project-btn:hover {
+    transform: translateY(-3px) !important;
+    filter: none !important;
+    background: #000000 !important;
+    color: #ffffff !important;
+    border-color: #000000 !important;
+    box-shadow: none !important;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    #projects .project-links {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 1rem !important;
+    }
+
+    #projects a.project-btn {
+        width: auto !important;
+        min-width: 0 !important;
+        height: 4.4rem !important;
+        padding: 0 1.5rem !important;
+        font-size: 1.4rem !important;
+    }
+
+    #projects .project-card.skills-glass-overlay-card {
+        padding: 1.8rem !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #projects>.heading,
+    #projects>.projects-container {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    #projects a.project-btn {
+        transition: none !important;
+    }
+
+    #projects a.project-btn:hover {
+        transform: none !important;
+        filter: none !important;
+    }
+}
+
+/* ==========================================================
+   EXACT HOVER LOCK FOR #PROJECTS BUTTONS (NO BLOOM / NO GLOW)
+   ========================================================== */
+#projects a.project-btn,
+#projects a.project-btn:hover,
+#projects a.project-btn:focus,
+#projects a.project-btn:active {
+    transition: transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1) !important;
+    filter: none !important;
+    -webkit-filter: none !important;
+    text-shadow: none !important;
+    -webkit-text-shadow: none !important;
+}
+
+#projects a.project-btn span,
+#projects a.project-btn i,
+#projects a.project-btn:hover span,
+#projects a.project-btn:hover i {
+    transition: none !important;
+    filter: none !important;
+    -webkit-filter: none !important;
+    text-shadow: none !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+#projects a.project-btn .custom-arrow,
+#projects a.project-btn:hover .custom-arrow {
+    transform: rotate(45deg) !important;
+}
+
+body:not(.light-mode) #projects a.project-btn,
+body:not(.light-mode) #projects a.project-btn:hover,
+body:not(.light-mode) #projects a.project-btn:focus,
+body:not(.light-mode) #projects a.project-btn:active {
+    background-color: #080d16 !important;
+    background-image: var(--reference-glass) !important;
+    color: #f1f3f8 !important;
+    border: 1px solid rgba(159, 180, 211, 0.22) !important;
+    box-shadow:
+        0 8px 21px rgba(0, 0, 0, 0.48),
+        0 2px 5px rgba(0, 0, 0, 0.22),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.025) !important;
+}
+
+body:not(.light-mode) #projects a.project-btn:hover {
+    transform: translateY(-3px) !important;
+}
+
+body:not(.light-mode) #projects a.project-btn:active {
+    transform: translateY(-1px) !important;
+}
+
+body.light-mode #projects a.project-btn,
+body.light-mode #projects a.project-btn:hover,
+body.light-mode #projects a.project-btn:focus,
+body.light-mode #projects a.project-btn:active {
+    background: #000000 !important;
+    background-image: none !important;
+    color: #ffffff !important;
+    border: 1px solid #000000 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+body.light-mode #projects a.project-btn:hover {
+    transform: translateY(-3px) !important;
+}
+
+body.light-mode #projects a.project-btn:active {
+    transform: translateY(-1px) !important;
+}
+
+/* ==========================================================
+   #CERTIFICATIONS — MATCH #PROJECTS + MOBILE "S" CLIP FIX
+   ========================================================== */
+
+/* Let the shared body background show through */
+#certifications {
+    background: transparent !important;
+    background-image: none !important;
+    overflow-x: clip !important;
+}
+
+/* Remove decorative overlays & sweep overlays inside #certifications */
+#certifications .dot-grid-pattern,
+#certifications .glow-orb,
+#certifications .card-glass-reflection,
+#certifications .animate,
+#certifications .animate.scroll {
+    display: none !important;
+    animation: none !important;
+    transition: none !important;
+}
+
+/* Outer container board */
+#certifications>.projects-container.skills-matrix-container {
+    display: block !important;
+    background: transparent !important;
+    background-image: none !important;
+    border: 0.2rem solid var(--main-color) !important;
+    border-radius: 2.1rem !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+}
+
+/* Inner content uses exact same page background */
+#certifications .project-card.skills-glass-overlay-card {
+    position: relative !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    border-radius: 2rem !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    padding: 2.5rem !important;
+}
+
+#certifications .project-card hr {
+    display: block !important;
+}
+
+/* Centred heading with breathing room so "S" never clips */
+#certifications>.heading {
+    display: block !important;
+    position: relative !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    left: auto !important;
+    right: auto !important;
+    margin: 0 auto 3rem !important;
+    padding-inline: 1.2rem !important;
+    text-align: center !important;
+    transform: none !important;
+    box-sizing: border-box !important;
+}
+
+/* Exact same reveal animation as #home & #projects (cleanHomeReveal) */
+#certifications>.heading,
+#certifications>.projects-container {
+    opacity: 0;
+    transform: translateY(22px);
+}
+
+#certifications.show-animate>.heading {
+    animation: cleanHomeReveal 4s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: 0.1s;
+}
+
+#certifications.show-animate>.projects-container {
+    animation: cleanHomeReveal 4s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: 0.2s;
+}
+
+/* Zero-bloom, uplift-only buttons in #certifications */
+#certifications,
+#certifications *,
+#certifications *::before,
+#certifications *::after {
+    text-shadow: none !important;
+    -webkit-text-shadow: none !important;
+}
+
+#certifications .projects-container,
+#certifications .projects-container:hover,
+#certifications .project-card,
+#certifications .project-card:hover,
+#certifications .project-grid,
+#certifications .project-grid:hover,
+#certifications .project-img-thumb,
+#certifications .project-img-thumb:hover {
+    box-shadow: none !important;
+    filter: none !important;
+    -webkit-filter: none !important;
+}
+
+#certifications.show-animate a.project-btn,
+#certifications a.project-btn,
+#certifications a.project-btn:hover,
+#certifications a.project-btn:focus,
+#certifications a.project-btn:active {
+    display: inline-flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: auto !important;
+    min-width: 14.5rem !important;
+    height: 5rem !important;
+
+    padding: 0 1.8rem !important;
+    gap: 0.6rem !important;
+
+    border-radius: 3rem !important;
+
+    font-size: 1.65rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.04rem !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+
+    text-decoration: none !important;
+    position: relative !important;
+    overflow: hidden !important;
+
+    transform-origin: center !important;
+    will-change: transform;
+    transform: translateY(0) !important;
+
+    animation: none !important;
+    filter: none !important;
+    -webkit-filter: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    transition: transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1) !important;
+}
+
+#certifications a.project-btn span,
+#certifications a.project-btn i,
+#certifications a.project-btn:hover span,
+#certifications a.project-btn:hover i {
+    display: inline-flex !important;
+    align-items: center !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    margin: 0 !important;
+    color: inherit !important;
+    animation: none !important;
+    filter: none !important;
+    -webkit-filter: none !important;
+    box-shadow: none !important;
+    transform: none !important;
+    transition: none !important;
+}
+
+#certifications a.project-btn i {
+    font-size: 1.85rem !important;
+}
+
+#certifications a.project-btn .custom-arrow,
+#certifications a.project-btn:hover .custom-arrow {
+    transform: rotate(45deg) !important;
+    font-size: 1.75rem !important;
+}
+
+#certifications a.project-btn::before {
+    content: none !important;
+    display: none !important;
+}
+
+/* Dark mode smoked-glass surface + hover uplift only */
+body:not(.light-mode) #certifications a.project-btn,
+body:not(.light-mode) #certifications a.project-btn:hover,
+body:not(.light-mode) #certifications a.project-btn:focus,
+body:not(.light-mode) #certifications a.project-btn:active {
+    background-color: #080d16 !important;
+    background-image: var(--reference-glass) !important;
+    color: #f1f3f8 !important;
+    border: 1px solid rgba(159, 180, 211, 0.22) !important;
+    box-shadow:
+        0 8px 21px rgba(0, 0, 0, 0.48),
+        0 2px 5px rgba(0, 0, 0, 0.22),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.025) !important;
+}
+
+body:not(.light-mode) #certifications a.project-btn:hover {
+    transform: translateY(-3px) !important;
+}
+
+body:not(.light-mode) #certifications a.project-btn:active {
+    transform: translateY(-1px) !important;
+}
+
+/* Light mode uplift only */
+body.light-mode #certifications a.project-btn,
+body.light-mode #certifications a.project-btn:hover,
+body.light-mode #certifications a.project-btn:focus,
+body.light-mode #certifications a.project-btn:active {
+    background: #000000 !important;
+    background-image: none !important;
+    color: #ffffff !important;
+    border: 1px solid #000000 !important;
+    box-shadow: none !important;
+}
+
+body.light-mode #certifications a.project-btn:hover {
+    transform: translateY(-3px) !important;
+}
+
+body.light-mode #certifications a.project-btn:active {
+    transform: translateY(-1px) !important;
+}
+
+/* Mobile layout & heading fit so "S" is never clipped */
+@media (max-width: 768px) {
+    #certifications {
+        padding-inline: 3% !important;
+    }
+
+    #certifications>.heading {
+        font-size: clamp(3rem, 9.2vw, 4.4rem) !important;
+        letter-spacing: -0.02em !important;
+        padding-inline: 0.8rem !important;
+    }
+
+    #certifications .project-links {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 1rem !important;
+    }
+
+    #certifications a.project-btn {
+        width: auto !important;
+        min-width: 0 !important;
+        height: 4.4rem !important;
+        padding: 0 1.5rem !important;
+        font-size: 1.4rem !important;
+    }
+
+    #certifications .project-card.skills-glass-overlay-card {
+        padding: 1.8rem !important;
+    }
+}
+
+@media (max-width: 390px) {
+    #certifications>.heading {
+        font-size: clamp(2.6rem, 8.6vw, 3.2rem) !important;
+        letter-spacing: -0.03em !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #certifications>.heading,
+    #certifications>.projects-container {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    #certifications a.project-btn,
+    #certifications a.project-btn:hover {
+        transition: none !important;
+        transform: none !important;
+        filter: none !important;
+    }
+}
+
+#certifications {
+    background: transparent !important;
+    background-image: none !important;
+    overflow-x: clip !important;
+}
+
+/* Remove decorative overlays & sweep overlays inside #certifications */
+#certifications .dot-grid-pattern,
+#certifications .glow-orb,
+#certifications .card-glass-reflection,
+#certifications .animate,
+#certifications .animate.scroll {
+    display: none !important;
+    animation: none !important;
+    transition: none !important;
+}
+
+/* Outer container board */
+#certifications>.projects-container.skills-matrix-container {
+    display: block !important;
+    background: transparent !important;
+    background-image: none !important;
+    border: 0.2rem solid var(--main-color) !important;
+    border-radius: 2.1rem !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+}
+
+/* Inner content uses exact same page background */
+#certifications .project-card.skills-glass-overlay-card {
+    position: relative !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    border-radius: 2rem !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    padding: 2.5rem !important;
+}
+
+#certifications .project-card hr {
+    display: block !important;
+}
+
+/* Centred heading with breathing room so "S" never clips */
+#certifications>.heading {
+    display: block !important;
+    position: relative !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    left: auto !important;
+    right: auto !important;
+    margin: 0 auto 3rem !important;
+    padding-inline: 1.2rem !important;
+    text-align: center !important;
+    transform: none !important;
+    box-sizing: border-box !important;
+}
+
+/* Exact same reveal animation as #home & #projects (cleanHomeReveal) */
+#certifications>.heading,
+#certifications>.projects-container {
+    opacity: 0;
+    transform: translateY(22px);
+}
+
+#certifications.show-animate>.heading {
+    animation: cleanHomeReveal 4s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: 0.1s;
+}
+
+#certifications.show-animate>.projects-container {
+    animation: cleanHomeReveal 4s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: 0.2s;
+}
+
+/* Provider icon badge inline with certificate title */
+#certifications .cert-title-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.85rem;
+    vertical-align: middle;
+    flex-wrap: wrap;
+}
+
+#certifications .issuer-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 0.7rem;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    flex-shrink: 0;
+}
+
+body.light-mode #certifications .issuer-badge {
+    background: rgba(0, 0, 0, 0.06);
+    border-color: rgba(0, 0, 0, 0.14);
+}
+
+#certifications .issuer-badge svg {
+    width: 1.65rem;
+    height: 1.65rem;
+    display: block;
+}
+
+/* Zero-bloom, uplift-only buttons in #certifications */
+#certifications,
+#certifications *,
+#certifications *::before,
+#certifications *::after {
+    text-shadow: none !important;
+    -webkit-text-shadow: none !important;
+}
+
+#certifications .projects-container,
+#certifications .projects-container:hover,
+#certifications .project-card,
+#certifications .project-card:hover,
+#certifications .project-grid,
+#certifications .project-grid:hover,
+#certifications .project-img-thumb,
+#certifications .project-img-thumb:hover {
+    box-shadow: none !important;
+    filter: none !important;
+    -webkit-filter: none !important;
+}
+
+#certifications.show-animate a.project-btn,
+#certifications a.project-btn,
+#certifications a.project-btn:hover,
+#certifications a.project-btn:focus,
+#certifications a.project-btn:active {
+    display: inline-flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: auto !important;
+    min-width: 14.5rem !important;
+    height: 5rem !important;
+
+    padding: 0 1.8rem !important;
+    gap: 0.6rem !important;
+
+    border-radius: 3rem !important;
+
+    font-size: 1.65rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.04rem !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+
+    text-decoration: none !important;
+    position: relative !important;
+    overflow: hidden !important;
+
+    transform-origin: center !important;
+    will-change: transform;
+    transform: translateY(0) !important;
+
+    animation: none !important;
+    filter: none !important;
+    -webkit-filter: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    transition: transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1) !important;
+}
+
+#certifications a.project-btn span,
+#certifications a.project-btn i,
+#certifications a.project-btn:hover span,
+#certifications a.project-btn:hover i {
+    display: inline-flex !important;
+    align-items: center !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    margin: 0 !important;
+    color: inherit !important;
+    animation: none !important;
+    filter: none !important;
+    -webkit-filter: none !important;
+    box-shadow: none !important;
+    transform: none !important;
+    transition: none !important;
+}
+
+#certifications a.project-btn i {
+    font-size: 1.85rem !important;
+}
+
+#certifications a.project-btn .custom-arrow,
+#certifications a.project-btn:hover .custom-arrow {
+    transform: rotate(45deg) !important;
+    font-size: 1.75rem !important;
+}
+
+#certifications a.project-btn::before {
+    content: none !important;
+    display: none !important;
+}
+
+/* Dark mode smoked-glass surface + hover uplift only */
+body:not(.light-mode) #certifications a.project-btn,
+body:not(.light-mode) #certifications a.project-btn:hover,
+body:not(.light-mode) #certifications a.project-btn:focus,
+body:not(.light-mode) #certifications a.project-btn:active {
+    background-color: #080d16 !important;
+    background-image: var(--reference-glass) !important;
+    color: #f1f3f8 !important;
+    border: 1px solid rgba(159, 180, 211, 0.22) !important;
+    box-shadow:
+        0 8px 21px rgba(0, 0, 0, 0.48),
+        0 2px 5px rgba(0, 0, 0, 0.22),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.025) !important;
+}
+
+body:not(.light-mode) #certifications a.project-btn:hover {
+    transform: translateY(-3px) !important;
+}
+
+body:not(.light-mode) #certifications a.project-btn:active {
+    transform: translateY(-1px) !important;
+}
+
+/* Light mode uplift only */
+body.light-mode #certifications a.project-btn,
+body.light-mode #certifications a.project-btn:hover,
+body.light-mode #certifications a.project-btn:focus,
+body.light-mode #certifications a.project-btn:active {
+    background: #000000 !important;
+    background-image: none !important;
+    color: #ffffff !important;
+    border: 1px solid #000000 !important;
+    box-shadow: none !important;
+}
+
+body.light-mode #certifications a.project-btn:hover {
+    transform: translateY(-3px) !important;
+}
+
+body.light-mode #certifications a.project-btn:active {
+    transform: translateY(-1px) !important;
+}
+
+/* Mobile layout & heading fit so "S" is never clipped */
+@media (max-width: 768px) {
+    #certifications {
+        padding-inline: 3% !important;
+    }
+
+    #certifications>.heading {
+        font-size: clamp(3rem, 9.2vw, 4.4rem) !important;
+        letter-spacing: -0.02em !important;
+        padding-inline: 0.8rem !important;
+    }
+
+    #certifications .issuer-badge {
+        width: 2.2rem;
+        height: 2.2rem;
+    }
+
+    #certifications .issuer-badge svg {
+        width: 1.35rem;
+        height: 1.35rem;
+    }
+
+    #certifications .project-links {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 1rem !important;
+    }
+
+    #certifications a.project-btn {
+        width: auto !important;
+        min-width: 0 !important;
+        height: 4.4rem !important;
+        padding: 0 1.5rem !important;
+        font-size: 1.4rem !important;
+    }
+
+    #certifications .project-card.skills-glass-overlay-card {
+        padding: 1.8rem !important;
+    }
+}
+
+@media (max-width: 390px) {
+    #certifications>.heading {
+        font-size: clamp(2.6rem, 8.6vw, 3.2rem) !important;
+        letter-spacing: -0.03em !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #certifications>.heading,
+    #certifications>.projects-container {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    #certifications a.project-btn,
+    #certifications a.project-btn:hover {
+        transition: none !important;
+        transform: none !important;
+        filter: none !important;
+    }
+}
+
+/* ==========================================================
+   #BLOG (WRITINGS) — MATCH HOME, #PROJECTS & #CERTIFICATIONS
+   ========================================================== */
+
+#blog {
+    background: transparent !important;
+    background-image: none !important;
+    overflow-x: clip !important;
+}
+
+/* Remove decorative overlays & sweep curtains inside #blog */
+#blog .dot-grid-pattern,
+#blog .glow-orb,
+#blog .card-glass-reflection,
+#blog .animate,
+#blog .animate.scroll {
+    display: none !important;
+    animation: none !important;
+    transition: none !important;
+}
+
+/* Outer container board */
+#blog>.projects-container.skills-matrix-container {
+    display: block !important;
+    background: transparent !important;
+    background-image: none !important;
+    border: 0.2rem solid var(--main-color) !important;
+    border-radius: 2.1rem !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+}
+
+/* Inner content uses exact same page background */
+#blog .project-card.skills-glass-overlay-card {
+    position: relative !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    border-radius: 2rem !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    padding: 2.5rem !important;
+}
+
+#blog .project-card hr {
+    display: block !important;
+}
+
+/* Centred heading with breathing room on mobile */
+#blog>.heading {
+    display: block !important;
+    position: relative !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    left: auto !important;
+    right: auto !important;
+    margin: 0 auto 3rem !important;
+    padding-inline: 1.2rem !important;
+    text-align: center !important;
+    transform: none !important;
+    box-sizing: border-box !important;
+}
+
+/* Exact same reveal animation as #home (cleanHomeReveal) */
+#blog>.heading,
+#blog>.projects-container {
+    opacity: 0;
+    transform: translateY(22px);
+}
+
+#blog.show-animate>.heading {
+    animation: cleanHomeReveal 4s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: 0.1s;
+}
+
+#blog.show-animate>.projects-container {
+    animation: cleanHomeReveal 4s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: 0.2s;
+}
+
+/* Zero-bloom, uplift-only buttons in #blog */
+#blog,
+#blog *,
+#blog *::before,
+#blog *::after {
+    text-shadow: none !important;
+    -webkit-text-shadow: none !important;
+}
+
+#blog .projects-container,
+#blog .projects-container:hover,
+#blog .project-card,
+#blog .project-card:hover,
+#blog .project-grid,
+#blog .project-grid:hover,
+#blog .project-img-thumb,
+#blog .project-img-thumb:hover {
+    box-shadow: none !important;
+    filter: none !important;
+    -webkit-filter: none !important;
+}
+
+#blog.show-animate a.project-btn,
+#blog a.project-btn,
+#blog a.project-btn:hover,
+#blog a.project-btn:focus,
+#blog a.project-btn:active {
+    display: inline-flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: auto !important;
+    min-width: 14.5rem !important;
+    height: 5rem !important;
+
+    padding: 0 1.8rem !important;
+    gap: 0.6rem !important;
+
+    border-radius: 3rem !important;
+
+    font-size: 1.65rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.04rem !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+
+    text-decoration: none !important;
+    position: relative !important;
+    overflow: hidden !important;
+
+    transform-origin: center !important;
+    will-change: transform;
+    transform: translateY(0) !important;
+
+    animation: none !important;
+    filter: none !important;
+    -webkit-filter: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    transition: transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1) !important;
+}
+
+#blog a.project-btn span,
+#blog a.project-btn i,
+#blog a.project-btn:hover span,
+#blog a.project-btn:hover i {
+    display: inline-flex !important;
+    align-items: center !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    margin: 0 !important;
+    color: inherit !important;
+    animation: none !important;
+    filter: none !important;
+    -webkit-filter: none !important;
+    box-shadow: none !important;
+    transform: none !important;
+    transition: none !important;
+}
+
+#blog a.project-btn i {
+    font-size: 1.85rem !important;
+}
+
+#blog a.project-btn .custom-arrow,
+#blog a.project-btn:hover .custom-arrow {
+    transform: rotate(45deg) !important;
+    font-size: 1.75rem !important;
+}
+
+#blog a.project-btn::before {
+    content: none !important;
+    display: none !important;
+}
+
+/* Dark mode smoked-glass surface + hover uplift only */
+body:not(.light-mode) #blog a.project-btn,
+body:not(.light-mode) #blog a.project-btn:hover,
+body:not(.light-mode) #blog a.project-btn:focus,
+body:not(.light-mode) #blog a.project-btn:active {
+    background-color: #080d16 !important;
+    background-image: var(--reference-glass) !important;
+    color: #f1f3f8 !important;
+    border: 1px solid rgba(159, 180, 211, 0.22) !important;
+    box-shadow:
+        0 8px 21px rgba(0, 0, 0, 0.48),
+        0 2px 5px rgba(0, 0, 0, 0.22),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.025) !important;
+}
+
+body:not(.light-mode) #blog a.project-btn:hover {
+    transform: translateY(-3px) !important;
+}
+
+body:not(.light-mode) #blog a.project-btn:active {
+    transform: translateY(-1px) !important;
+}
+
+/* Light mode uplift only */
+body.light-mode #blog a.project-btn,
+body.light-mode #blog a.project-btn:hover,
+body.light-mode #blog a.project-btn:focus,
+body.light-mode #blog a.project-btn:active {
+    background: #000000 !important;
+    background-image: none !important;
+    color: #ffffff !important;
+    border: 1px solid #000000 !important;
+    box-shadow: none !important;
+}
+
+body.light-mode #blog a.project-btn:hover {
+    transform: translateY(-3px) !important;
+}
+
+body.light-mode #blog a.project-btn:active {
+    transform: translateY(-1px) !important;
+}
+
+/* Mobile layout & heading fit */
+@media (max-width: 768px) {
+    #blog {
+        padding-inline: 3% !important;
+    }
+
+    #blog>.heading {
+        font-size: clamp(3rem, 9.2vw, 4.4rem) !important;
+        letter-spacing: -0.02em !important;
+        padding-inline: 0.8rem !important;
+    }
+
+    #blog .project-links {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 1rem !important;
+    }
+
+    #blog a.project-btn {
+        width: auto !important;
+        min-width: 0 !important;
+        height: 4.4rem !important;
+        padding: 0 1.5rem !important;
+        font-size: 1.4rem !important;
+    }
+
+    #blog .project-card.skills-glass-overlay-card {
+        padding: 1.8rem !important;
+    }
+}
+
+@media (max-width: 390px) {
+    #blog>.heading {
+        font-size: clamp(2.6rem, 8.6vw, 3.2rem) !important;
+        letter-spacing: -0.03em !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #blog>.heading,
+    #blog>.projects-container {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    #blog a.project-btn,
+    #blog a.project-btn:hover {
+        transition: none !important;
+        transform: none !important;
+        filter: none !important;
+    }
+}
+
+#contact {
+    background: transparent !important;
+    background-image: none !important;
+    overflow-x: clip !important;
+}
+
+/* Remove decorative overlays & sweep curtains inside #contact */
+#contact .dot-grid-pattern,
+#contact .glow-orb,
+#contact .card-glass-reflection,
+#contact .animate,
+#contact .animate.scroll,
+#contact .focus {
+    display: none !important;
+    animation: none !important;
+    transition: none !important;
+}
+
+/* Transparent inner wrappers */
+#contact .skills-matrix-container,
+#contact .skills-glass-overlay-card {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+/* Centred heading with breathing room on mobile */
+#contact>.heading {
+    display: block !important;
+    position: relative !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    left: auto !important;
+    right: auto !important;
+    margin: 0 auto 3.5rem !important;
+    padding-inline: 1.2rem !important;
+    text-align: center !important;
+    transform: none !important;
+    box-sizing: border-box !important;
+}
+
+/* Two separate boxes side-by-side */
+#contact>.contact-wrapper {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) !important;
+    gap: 2.4rem !important;
+    align-items: start !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+}
+
+#contact .contact-left.contact-box,
+#contact .contact-right.contact-box {
+    position: relative !important;
+    background: transparent !important;
+    background-image: none !important;
+    border: 0.2rem solid var(--main-color) !important;
+    border-radius: 2.1rem !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    padding: 2.5rem !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+}
+
+/* Exact same reveal animation as #home (cleanHomeReveal) */
+#contact>.heading,
+#contact .contact-left.contact-box,
+#contact .contact-right.contact-box {
+    opacity: 0;
+    transform: translateY(22px);
+}
+
+#contact.show-animate>.heading {
+    animation: cleanHomeReveal 4s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: 0.1s;
+}
+
+#contact.show-animate .contact-left.contact-box {
+    animation: cleanHomeReveal 4s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: 0.18s;
+}
+
+#contact.show-animate .contact-right.contact-box {
+    animation: cleanHomeReveal 4s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: 0.26s;
+}
+
+/* Glassy icon badges for Email, Phone & Location */
+#contact .info-item {
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+    cursor: pointer;
+}
+
+#contact .contact-icon-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 4.8rem;
+    height: 4.8rem;
+    border-radius: 50%;
+    flex-shrink: 0;
+    transition: transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1) !important;
+}
+
+#contact .contact-icon-badge i {
+    font-size: 2.1rem;
+    line-height: 1;
+}
+
+body:not(.light-mode) #contact .contact-icon-badge {
+    background-color: #080d16 !important;
+    background-image: var(--reference-glass) !important;
+    color: #f1f3f8 !important;
+    border: 1px solid rgba(159, 180, 211, 0.22) !important;
+    box-shadow:
+        0 8px 21px rgba(0, 0, 0, 0.48),
+        0 2px 5px rgba(0, 0, 0, 0.22),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.025) !important;
+}
+
+body:not(.light-mode) #contact .info-item:hover .contact-icon-badge {
+    transform: translateY(-3px) !important;
+}
+
+body.light-mode #contact .contact-icon-badge {
+    background: #000000 !important;
+    background-image: none !important;
+    color: #ffffff !important;
+    border: 1px solid #000000 !important;
+    box-shadow: none !important;
+}
+
+body.light-mode #contact .info-item:hover .contact-icon-badge {
+    transform: translateY(-3px) !important;
+}
+
+/* Zero-bloom, uplift-only buttons in #contact */
+#contact,
+#contact *,
+#contact *::before,
+#contact *::after {
+    text-shadow: none !important;
+    -webkit-text-shadow: none !important;
+}
+
+#contact a.project-btn,
+#contact a.project-btn:hover,
+#contact a.project-btn:focus,
+#contact a.project-btn:active,
+#contact button.btn,
+#contact button.btn:hover,
+#contact button.btn:focus,
+#contact button.btn:active,
+#contact input[type="submit"],
+#contact input[type="submit"]:hover {
+    display: inline-flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: auto !important;
+    min-width: 16rem !important;
+    height: 5rem !important;
+    padding: 0 2rem !important;
+    gap: 0.6rem !important;
+    border-radius: 3rem !important;
+
+    font-size: 1.65rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.04rem !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+
+    text-decoration: none !important;
+    position: relative !important;
+    overflow: hidden !important;
+
+    transform-origin: center !important;
+    will-change: transform;
+    transform: translateY(0) !important;
+
+    animation: none !important;
+    filter: none !important;
+    -webkit-filter: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    transition: transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1) !important;
+}
+
+#contact .btn span,
+#contact .btn i,
+#contact .btn:hover span,
+#contact .btn:hover i {
+    display: inline-flex !important;
+    align-items: center !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    margin: 0 !important;
+    color: inherit !important;
+    animation: none !important;
+    filter: none !important;
+    -webkit-filter: none !important;
+    box-shadow: none !important;
+    transform: none !important;
+    transition: none !important;
+}
+
+#contact .btn .custom-arrow,
+#contact .btn:hover .custom-arrow {
+    transform: rotate(45deg) !important;
+    font-size: 1.75rem !important;
+}
+
+#contact a.project-btn::before,
+#contact button.btn::before {
+    content: none !important;
+    display: none !important;
+}
+
+/* Dark mode smoked-glass surface + hover uplift only */
+body:not(.light-mode) #contact a.project-btn,
+body:not(.light-mode) #contact a.project-btn:hover,
+body:not(.light-mode) #contact a.project-btn:focus,
+body:not(.light-mode) #contact a.project-btn:active,
+body:not(.light-mode) #contact button.btn,
+body:not(.light-mode) #contact button.btn:hover,
+body:not(.light-mode) #contact button.btn:focus,
+body:not(.light-mode) #contact button.btn:active,
+body:not(.light-mode) #contact input[type="submit"],
+body:not(.light-mode) #contact input[type="submit"]:hover {
+    background-color: #080d16 !important;
+    background-image: var(--reference-glass) !important;
+    color: #f1f3f8 !important;
+    border: 1px solid rgba(159, 180, 211, 0.22) !important;
+    box-shadow:
+        0 8px 21px rgba(0, 0, 0, 0.48),
+        0 2px 5px rgba(0, 0, 0, 0.22),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.025) !important;
+}
+
+body:not(.light-mode) #contact a.project-btn:hover,
+body:not(.light-mode) #contact button.btn:hover,
+body:not(.light-mode) #contact input[type="submit"]:hover {
+    transform: translateY(-3px) !important;
+}
+
+body:not(.light-mode) #contact a.project-btn:active,
+body:not(.light-mode) #contact button.btn:active,
+body:not(.light-mode) #contact input[type="submit"]:active {
+    transform: translateY(-1px) !important;
+}
+
+/* Light mode uplift only */
+body.light-mode #contact a.project-btn,
+body.light-mode #contact a.project-btn:hover,
+body.light-mode #contact a.project-btn:focus,
+body.light-mode #contact a.project-btn:active,
+body.light-mode #contact button.btn,
+body.light-mode #contact button.btn:hover,
+body.light-mode #contact button.btn:focus,
+body.light-mode #contact button.btn:active,
+body.light-mode #contact input[type="submit"],
+body.light-mode #contact input[type="submit"]:hover {
+    background: #000000 !important;
+    background-image: none !important;
+    color: #ffffff !important;
+    border: 1px solid #000000 !important;
+    box-shadow: none !important;
+}
+
+body.light-mode #contact a.project-btn:hover,
+body.light-mode #contact button.btn:hover,
+body.light-mode #contact input[type="submit"]:hover {
+    transform: translateY(-3px) !important;
+}
+
+body.light-mode #contact a.project-btn:active,
+body.light-mode #contact button.btn:active,
+body.light-mode #contact input[type="submit"]:active {
+    transform: translateY(-1px) !important;
+}
+
+/* Mobile & tablet stacking */
+@media (max-width: 900px) {
+    #contact>.contact-wrapper {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+@media (max-width: 768px) {
+    #contact {
+        padding-inline: 3% !important;
+    }
+
+    #contact>.heading {
+        font-size: clamp(3rem, 9.2vw, 4.4rem) !important;
+        letter-spacing: -0.02em !important;
+        padding-inline: 0.8rem !important;
+    }
+
+    #contact .contact-left.contact-box,
+    #contact .contact-right.contact-box {
+        padding: 1.8rem !important;
+    }
+
+    #contact .contact-icon-badge {
+        width: 4.2rem;
+        height: 4.2rem;
+    }
+
+    #contact .contact-icon-badge i {
+        font-size: 1.85rem;
+    }
+
+    #contact a.project-btn,
+    #contact button.btn,
+    #contact input[type="submit"] {
+        height: 4.4rem !important;
+        padding: 0 1.6rem !important;
+        font-size: 1.4rem !important;
+    }
+}
+
+@media (max-width: 390px) {
+    #contact>.heading {
+        font-size: clamp(2.6rem, 8.6vw, 3.2rem) !important;
+        letter-spacing: -0.03em !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #contact>.heading,
+    #contact .contact-left.contact-box,
+    #contact .contact-right.contact-box {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    #contact .contact-icon-badge,
+    #contact .info-item:hover .contact-icon-badge,
+    #contact a.project-btn,
+    #contact a.project-btn:hover,
+    #contact button.btn,
+    #contact button.btn:hover,
+    #contact input[type="submit"],
+    #contact input[type="submit"]:hover {
+        transition: none !important;
+        transform: none !important;
+        filter: none !important;
+    }
+}
+
+/* ==========================================================
+   FOOTER ARROW BUTTON — MATCH OTHER BUTTONS (NO BG CHANGE)
+   ========================================================== */
+
+.footer .footer-arrow,
+.footer .footer-arrow:hover,
+.footer .footer-arrow:focus,
+.footer .footer-arrow:active {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 4.8rem !important;
+    height: 4.8rem !important;
+    border-radius: 50% !important;
+    text-decoration: none !important;
+    text-shadow: none !important;
+    -webkit-text-shadow: none !important;
+    filter: none !important;
+    -webkit-filter: none !important;
+    animation: none !important;
+    transition: transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1) !important;
+}
+
+.footer .footer-arrow i {
+    font-size: 2.1rem !important;
+    line-height: 1 !important;
+    color: inherit !important;
+}
+
+body:not(.light-mode) .footer .footer-arrow,
+body:not(.light-mode) .footer .footer-arrow:hover,
+body:not(.light-mode) .footer .footer-arrow:focus,
+body:not(.light-mode) .footer .footer-arrow:active {
+    background-color: #080d16 !important;
+    background-image: var(--reference-glass) !important;
+    color: #f1f3f8 !important;
+    border: 1px solid rgba(159, 180, 211, 0.22) !important;
+    box-shadow:
+        0 8px 21px rgba(0, 0, 0, 0.48),
+        0 2px 5px rgba(0, 0, 0, 0.22),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.025) !important;
+}
+
+body:not(.light-mode) .footer .footer-arrow:hover {
+    transform: translateY(-3px) !important;
+}
+
+body:not(.light-mode) .footer .footer-arrow:active {
+    transform: translateY(-1px) !important;
+}
+
+body.light-mode .footer .footer-arrow,
+body.light-mode .footer .footer-arrow:hover,
+body.light-mode .footer .footer-arrow:focus,
+body.light-mode .footer .footer-arrow:active {
+    background: #000000 !important;
+    background-image: none !important;
+    color: #ffffff !important;
+    border: 1px solid #000000 !important;
+    box-shadow: none !important;
+}
+
+body.light-mode .footer .footer-arrow:hover {
+    transform: translateY(-3px) !important;
+}
+
+body.light-mode .footer .footer-arrow:active {
+    transform: translateY(-1px) !important;
+}
+
+/* ==========================================================
+   LIGHT MODE — BLACK & WHITE PARITY ACROSS ALL SECTIONS
+   ========================================================== */
+
+body.light-mode {
+    --bg-color: #ffffff;
+    --second-bg-color: #ffffff;
+    --text-color: #000000;
+    --heading-color: #000000;
+    --main-color: #000000;
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    background-image: none !important;
+    color: #000000 !important;
+}
+
+/* Match dark-mode section & container structure in pure black/white */
+body.light-mode section,
+body.light-mode .home,
+body.light-mode .about,
+body.light-mode .projects,
+body.light-mode .certifications,
+body.light-mode .blog,
+body.light-mode .contact {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    color: #000000 !important;
+}
+
+body.light-mode .heading,
+body.light-mode h1,
+body.light-mode h2,
+body.light-mode h3,
+body.light-mode h4,
+body.light-mode p,
+body.light-mode label,
+body.light-mode span,
+body.light-mode i {
+    text-shadow: none !important;
+    -webkit-text-shadow: none !important;
+}
+
+body.light-mode .heading {
+    color: #000000 !important;
+}
+
+/* Outer & inner cards match dark-mode geometry with black border & white surface */
+body.light-mode .projects-container.skills-matrix-container,
+body.light-mode #contact .contact-left.contact-box,
+body.light-mode #contact .contact-right.contact-box {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    background-image: none !important;
+    border-color: #000000 !important;
+    box-shadow: none !important;
+}
+
+body.light-mode .project-card.skills-glass-overlay-card,
+body.light-mode #contact .skills-matrix-container,
+body.light-mode #contact .skills-glass-overlay-card {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+}
+
+/* Section dividers match black border in light mode */
+body.light-mode .project-card hr,
+body.light-mode #blog .project-card hr {
+    border-color: rgba(0, 0, 0, 0.14) !important;
+}
+
+/* Form inputs & textareas in #contact match black border & white field */
+body.light-mode #contact form .form-group label {
+    color: #000000 !important;
+}
+
+body.light-mode #contact form .input-field input,
+body.light-mode #contact form .textarea-field textarea {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    border: 0.2rem solid #000000 !important;
+    box-shadow: none !important;
+}
+
+body.light-mode #contact form .input-field input::placeholder,
+body.light-mode #contact form .textarea-field textarea::placeholder {
+    color: rgba(0, 0, 0, 0.55) !important;
+}
+
+/* Fix Location, Phone & Email badges in #contact under light mode */
+body.light-mode #contact .info-item,
+body.light-mode #contact .info-item:hover {
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+body.light-mode #contact .contact-icon-badge,
+body.light-mode #contact .contact-icon-badge:hover,
+body.light-mode #contact .info-item:hover .contact-icon-badge {
+    background: #000000 !important;
+    background-color: #000000 !important;
+    background-image: none !important;
+    color: #ffffff !important;
+    border: 1px solid #000000 !important;
+    box-shadow: none !important;
+}
+
+body.light-mode #contact .contact-icon-badge i,
+body.light-mode #contact .info-item:hover .contact-icon-badge i,
+body.light-mode #contact .info-item i.bx,
+body.light-mode #contact .info-item i[class^="bx"] {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+body.light-mode #contact .info-content h4,
+body.light-mode #contact .info-content p {
+    color: #000000 !important;
+}
+
+/* Buttons & badges in light mode: solid black surface, crisp white text/icons, uplift only */
+body.light-mode .btn,
+body.light-mode a.project-btn,
+body.light-mode button.btn,
+body.light-mode .contact-icon-badge,
+body.light-mode .footer .footer-arrow {
+    background: #000000 !important;
+    background-color: #000000 !important;
+    background-image: none !important;
+    color: #ffffff !important;
+    border: 1px solid #000000 !important;
+    box-shadow: none !important;
+    filter: none !important;
+    -webkit-filter: none !important;
+}
+
+body.light-mode .btn i,
+body.light-mode a.project-btn i,
+body.light-mode button.btn i,
+body.light-mode .footer .footer-arrow i {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Keep footer background clean in light mode while styling only the arrow button */
+body.light-mode .footer {
+    background: transparent !important;
+    background-image: none !important;
+    color: #000000 !important;
+}
+
+body.light-mode .footer .footer-text p {
+    color: #000000 !important;
+}
+
+/* ==========================================================
+   LIGHT MODE BACKGROUND — BLACK & WHITE MIX
+   ========================================================== */
+
+html.light-mode,
+body.light-mode {
+    --bg-color: #f4f5f7;
+    --second-bg-color: #e9ecef;
+    --text-color: #000000;
+    --heading-color: #000000;
+    --main-color: #000000;
+    background: linear-gradient(165deg, #ffffff 0%, #f3f4f6 42%, #d8dce2 78%, #1c1f24 100%) !important;
+    background-color: #f4f5f7 !important;
+    background-attachment: fixed !important;
+}
+
+/* Keep sections & boxes transparent so the B&W background runs evenly */
+body.light-mode section,
+body.light-mode .home,
+body.light-mode .about,
+body.light-mode .projects,
+body.light-mode .certifications,
+body.light-mode .blog,
+body.light-mode .contact,
+body.light-mode .footer,
+body.light-mode .projects-container.skills-matrix-container,
+body.light-mode .project-card.skills-glass-overlay-card,
+body.light-mode #contact .contact-left.contact-box,
+body.light-mode #contact .contact-right.contact-box,
+body.light-mode #contact .skills-matrix-container,
+body.light-mode #contact .skills-glass-overlay-card {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+}
+
+/* ==========================================================
+   MOBILE CERTIFICATIONS — CSS-ONLY DOT + TITLE + LOGO ON LINE 1, YEAR DOWN
+   ========================================================== */
+
+@media (max-width: 768px) {
+
+    #certifications .project-text-details h3,
+    .certifications .project-text-details h3 {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 0.45rem !important;
+        text-align: center !important;
+    }
+
+    #certifications .cert-title-row,
+    .certifications .cert-title-row {
+        display: inline-flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 0.5rem !important;
+        order: 1 !important;
+        max-width: 100% !important;
+    }
+
+    #certifications .cert-title-row::before,
+    .certifications .cert-title-row::before {
+        content: '•' !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        color: var(--main-color) !important;
+        font-size: 1.8rem !important;
+        font-weight: 900 !important;
+        line-height: 1 !important;
+        flex-shrink: 0 !important;
+    }
+
+    #certifications .project-text-details h3::before,
+    .certifications .project-text-details h3::before {
+        content: none !important;
+        display: none !important;
+    }
+
+    #certifications .cert-title-row>span:first-child,
+    .certifications .cert-title-row>span:first-child {
+        min-width: 0 !important;
+    }
+
+    #certifications .issuer-badge,
+    .certifications .issuer-badge {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        flex-shrink: 0 !important;
+    }
+
+    #certifications .project-year,
+    .certifications .project-year {
+        display: block !important;
+        float: none !important;
+        margin-left: 0 !important;
+        order: 2 !important;
+        line-height: 1.2 !important;
     }
 }
