@@ -106,59 +106,7 @@ window.onscroll = () => {
   menuIcon.style.backdropFilter = 'blur(20px)'
 }
 
-// Enhanced spotlight cursor effect with improved performance
-document.addEventListener('DOMContentLoaded', function () {
-  const spotlight = document.createElement('div');
-  spotlight.className = 'spotlight';
-  document.body.appendChild(spotlight);
 
-  let mouseX = 0;
-  let mouseY = 0;
-  let isMoving = false;
-
-  // Throttle mouse movement for better performance
-  function throttle(func, limit) {
-    let inThrottle;
-    return function () {
-      const args = arguments;
-      const context = this;
-      if (!inThrottle) {
-        func.apply(context, args);
-        inThrottle = true;
-        setTimeout(() => inThrottle = false, limit);
-      }
-    }
-  }
-
-  // Update spotlight position
-  function updateSpotlight() {
-    const isLightMode = document.body.classList.contains('light-mode');
-    const color = isLightMode ? '14, 165, 233' : '0, 171, 240';
-
-    spotlight.style.background = `radial-gradient(
-      circle at ${mouseX}px ${mouseY}px,
-      rgba(${color}, 0.15) 0%,
-      rgba(${color}, 0.08) 8%,
-      rgba(${color}, 0.03) 15%,
-      rgba(0, 0, 0, 0) 25%
-    )`;
-  }
-
-  // Track mouse movement with throttling
-  const throttledMouseMove = throttle(function (e) {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-    updateSpotlight();
-  }, 16); // ~60fps
-
-  document.addEventListener('mousemove', throttledMouseMove);
-
-  // Update spotlight color when theme changes
-  window.updateSpotlightColor = updateSpotlight;
-
-  // Initial setup
-  updateSpotlight();
-});
 
 // Enhanced particle system
 function updateParticlesColor() {
