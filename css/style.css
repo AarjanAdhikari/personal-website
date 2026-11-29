@@ -7188,3 +7188,1097 @@ body.light-mode #contact .skills-glass-overlay-card {
         line-height: 1.2 !important;
     }
 }
+
+/* ==========================================================
+   HOME PAGE ONLY — GLASSY TRANSPARENCY, CORNER SHINE,
+   LIGHT MODE B&W PARITY, HOVER VISIBILITY & MOBILE SOCIAL ROW
+   ========================================================== */
+
+:root {
+    --home-glass-dark:
+        radial-gradient(ellipse 38% 95% at 2% 6%,
+            rgba(255, 255, 255, 0.42) 0%,
+            rgba(225, 236, 255, 0.16) 28%,
+            transparent 68%),
+        radial-gradient(ellipse 38% 95% at 98% 94%,
+            rgba(210, 226, 252, 0.34) 0%,
+            rgba(175, 198, 235, 0.12) 30%,
+            transparent 68%),
+        linear-gradient(145deg,
+            rgba(20, 32, 51, 0.42) 0%,
+            rgba(8, 13, 22, 0.28) 45%,
+            rgba(3, 6, 12, 0.34) 78%,
+            rgba(14, 25, 40, 0.40) 100%);
+
+    --home-glass-light:
+        radial-gradient(ellipse 38% 95% at 2% 6%,
+            rgba(255, 255, 255, 0.85) 0%,
+            rgba(255, 255, 255, 0.30) 30%,
+            transparent 70%),
+        radial-gradient(ellipse 38% 95% at 98% 94%,
+            rgba(255, 255, 255, 0.72) 0%,
+            rgba(220, 224, 230, 0.18) 30%,
+            transparent 70%),
+        linear-gradient(145deg,
+            rgba(255, 255, 255, 0.36) 0%,
+            rgba(240, 242, 246, 0.20) 48%,
+            rgba(20, 24, 30, 0.18) 82%,
+            rgba(0, 0, 0, 0.26) 100%);
+}
+
+/* Ensure switching back to dark mode after refresh never leaves dark-mode text/elements hidden */
+body:not(.light-mode) {
+    --bg-color: #010206;
+    --second-bg-color: #010206;
+    --text-color: #e4e7f0e2;
+    --main-color: #ffffff;
+    --heading-color: #ffffff;
+    color: #e4e7f0e2 !important;
+}
+
+body:not(.light-mode) h1,
+body:not(.light-mode) h2,
+body:not(.light-mode) h3,
+body:not(.light-mode) h4,
+body:not(.light-mode) .heading,
+body:not(.light-mode) p,
+body:not(.light-mode) span,
+body:not(.light-mode) strong,
+body:not(.light-mode) b,
+body:not(.light-mode) li,
+body:not(.light-mode) label {
+    opacity: 1;
+}
+
+body:not(.light-mode) .home-content h1,
+body:not(.light-mode) .about-content h3,
+body:not(.light-mode) .project-content h3,
+body:not(.light-mode) .info-content h4 {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+body:not(.light-mode) .home-content p,
+body:not(.light-mode) .about-content p,
+body:not(.light-mode) .project-content p,
+body:not(.light-mode) .info-content p {
+    color: #e4e7f0e2 !important;
+    -webkit-text-fill-color: #e4e7f0e2 !important;
+}
+
+/* 1. Light mode background: match dark mode's edge-lit structure in Black & White */
+body.light-mode:has(#home) {
+    --bg-color: #f6f7f9;
+    --second-bg-color: #f6f7f9;
+    --text-color: #000000;
+    --main-color: #000000;
+    --heading-color: #000000;
+    background-color: #f6f7f9 !important;
+    background-image:
+        radial-gradient(ellipse 53% 35% at 0% 14%,
+            rgba(0, 0, 0, 0.22) 0%,
+            rgba(0, 0, 0, 0.10) 38%,
+            transparent 74%),
+        radial-gradient(ellipse 53% 36% at 100% 15%,
+            rgba(0, 0, 0, 0.24) 0%,
+            rgba(0, 0, 0, 0.11) 40%,
+            transparent 75%),
+        radial-gradient(ellipse 48% 34% at 0% 74%,
+            rgba(0, 0, 0, 0.14) 0%,
+            rgba(0, 0, 0, 0.05) 50%,
+            transparent 100%),
+        radial-gradient(ellipse 55% 43% at 100% 94%,
+            rgba(0, 0, 0, 0.26) 0%,
+            rgba(0, 0, 0, 0.12) 42%,
+            transparent 78%),
+        linear-gradient(180deg,
+            #ffffff 0%,
+            #f3f4f6 52%,
+            #e5e7eb 100%) !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+    background-size: 100% 100% !important;
+}
+
+body.light-mode:has(#home) #home {
+    background: transparent !important;
+}
+
+/* 2. Glassy transparent navbar with top-left & bottom-right curve shine (no extra layers or shadows) */
+body:has(#home) .header .navbar {
+    background-color: rgba(8, 13, 22, 0.28) !important;
+    background-image: var(--home-glass-dark) !important;
+    border: 1px solid rgba(180, 200, 230, 0.22) !important;
+    backdrop-filter: blur(26px) saturate(145%) !important;
+    -webkit-backdrop-filter: blur(26px) saturate(145%) !important;
+    box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.36),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.04) !important;
+}
+
+body.light-mode:has(#home) .header .navbar {
+    background-color: rgba(255, 255, 255, 0.24) !important;
+    background-image: var(--home-glass-light) !important;
+    border: 1px solid rgba(0, 0, 0, 0.18) !important;
+    box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.10),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.45) !important;
+}
+
+body:has(#home) .header .navbar::before,
+body:has(#home) .header .navbar::after {
+    content: none !important;
+    display: none !important;
+}
+
+/* 3. Glassy transparent theme toggle */
+body:has(#home) #theme-toggle {
+    background-color: rgba(8, 13, 22, 0.28) !important;
+    background-image: var(--home-glass-dark) !important;
+    border: 1px solid rgba(180, 200, 230, 0.24) !important;
+    backdrop-filter: blur(26px) saturate(145%) !important;
+    -webkit-backdrop-filter: blur(26px) saturate(145%) !important;
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.38),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.04) !important;
+}
+
+body.light-mode:has(#home) #theme-toggle {
+    background-color: rgba(255, 255, 255, 0.24) !important;
+    background-image: var(--home-glass-light) !important;
+    border: 1px solid rgba(0, 0, 0, 0.18) !important;
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.10),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.45) !important;
+}
+
+/* 4. Glassy transparent Let's Talk, Projects, Download Resume & Social Icons */
+body:has(#home) #home .btn-box .btn,
+body:has(#home) #home .home-sci a.download-resume,
+body:has(#home) #home .home-sci a:not(.download-resume) {
+    background-color: rgba(8, 13, 22, 0.28) !important;
+    background-image: var(--home-glass-dark) !important;
+    color: #f4f6fb !important;
+    border: 1px solid rgba(180, 200, 230, 0.23) !important;
+    backdrop-filter: blur(26px) saturate(145%) !important;
+    -webkit-backdrop-filter: blur(26px) saturate(145%) !important;
+    box-shadow:
+        0 8px 21px rgba(0, 0, 0, 0.38),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.04) !important;
+}
+
+body:has(#home) #home .home-sci a:not(.download-resume) i {
+    color: #f4f6fb !important;
+}
+
+/* Light mode matching glassy B&W buttons & social icons */
+body.light-mode:has(#home) #home .btn-box .btn,
+body.light-mode:has(#home) #home .home-sci a.download-resume,
+body.light-mode:has(#home) #home .home-sci a:not(.download-resume) {
+    background-color: rgba(255, 255, 255, 0.28) !important;
+    background-image: var(--home-glass-light) !important;
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    border: 1px solid rgba(0, 0, 0, 0.22) !important;
+    backdrop-filter: blur(26px) saturate(145%) !important;
+    -webkit-backdrop-filter: blur(26px) saturate(145%) !important;
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.10),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.55) !important;
+}
+
+body.light-mode:has(#home) #home .home-sci a:not(.download-resume) i {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+}
+
+/* 5. Light mode hover: keep font & icon clearly visible (never fade/invisible) */
+body.light-mode:has(#home) #home .btn-box .btn:hover,
+body.light-mode:has(#home) #home .btn-box .btn:focus,
+body.light-mode:has(#home) #home .home-sci a.download-resume:hover,
+body.light-mode:has(#home) #home .home-sci a.download-resume:focus,
+body.light-mode:has(#home) #home .home-sci a:not(.download-resume):hover,
+body.light-mode:has(#home) #home .home-sci a:not(.download-resume):focus {
+    background-color: rgba(0, 0, 0, 0.08) !important;
+    background-image: var(--home-glass-light) !important;
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    border-color: rgba(0, 0, 0, 0.42) !important;
+    opacity: 1 !important;
+}
+
+body.light-mode:has(#home) #home .btn-box .btn:hover *,
+body.light-mode:has(#home) #home .home-sci a.download-resume:hover *,
+body.light-mode:has(#home) #home .home-sci a:not(.download-resume):hover * {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    opacity: 1 !important;
+}
+
+/* 6. Tiny icon size bump ONLY on social media icons + single row on mobile */
+body:has(#home) #home .home-sci a:not(.download-resume) i {
+    font-size: 2.55rem !important;
+}
+
+@media (max-width: 520px) {
+    body:has(#home) #home .home-sci {
+        left: 4% !important;
+        right: 4% !important;
+        gap: 0.65rem !important;
+        flex-wrap: nowrap !important;
+        justify-content: flex-start !important;
+    }
+
+    body:has(#home) #home .home-sci a.download-resume {
+        width: auto !important;
+        min-width: 0 !important;
+        height: 3.8rem !important;
+        padding: 0 1rem !important;
+        font-size: 1.15rem !important;
+        border-radius: 2rem !important;
+        flex-shrink: 1 !important;
+    }
+
+    body:has(#home) #home .home-sci a:not(.download-resume) {
+        width: 3.4rem !important;
+        height: 3.4rem !important;
+        flex-shrink: 0 !important;
+    }
+
+    body:has(#home) #home .home-sci a:not(.download-resume) i {
+        font-size: 1.85rem !important;
+    }
+}
+
+/* ==========================================================
+   ABOUT — CERTIFICATES HALL OF FAME
+   (DEEPER GLASSY BOX + SINGLE ROW ON MOBILE & DESKTOP)
+   ========================================================== */
+
+#about .about-hof-wall {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1.4rem;
+    align-items: start;
+}
+
+#about .hof-preview-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    text-decoration: none;
+    transition: transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+#about .hof-preview-item:hover {
+    transform: translateY(-4px);
+}
+
+#about .hof-preview-thumb {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border: 2px solid rgba(255, 255, 255, 0.14);
+    border-radius: 0.6rem;
+    overflow: hidden;
+    transition: border-color 220ms ease;
+}
+
+#about .hof-preview-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    display: block;
+    transition: transform 350ms ease;
+}
+
+#about .hof-preview-item:hover .hof-preview-thumb {
+    border-color: var(--main-color);
+}
+
+#about .hof-preview-item:hover .hof-preview-thumb img {
+    transform: scale(1.05);
+}
+
+/* Medal touches bottom of certificate; ribbon tails hang below the medal */
+#about .hof-medal-wrap {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: -1.45rem;
+    z-index: 2;
+}
+
+#about .hof-issuer-badge {
+    position: relative;
+    z-index: 2;
+    width: 3.1rem;
+    height: 3.1rem;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 30% 25%, #1d2636 0%, #0b101b 75%, #060911 100%);
+    border: 1.5px solid rgba(215, 228, 250, 0.45);
+    outline: 2px solid rgba(8, 13, 22, 0.92);
+    box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.55),
+        inset 0 0 0 2px rgba(255, 255, 255, 0.08);
+    transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+#about .hof-preview-item:hover .hof-issuer-badge {
+    border-color: var(--main-color);
+    box-shadow:
+        0 6px 16px rgba(0, 0, 0, 0.65),
+        inset 0 0 0 2px rgba(255, 255, 255, 0.16);
+}
+
+/* Two V-notched ribbon tails hanging BELOW the medal */
+#about .hof-ribbon-tails {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    gap: 0.24rem;
+    margin-top: -0.22rem;
+}
+
+#about .hof-ribbon-tail {
+    width: 0.68rem;
+    height: 1.15rem;
+    background: linear-gradient(180deg, #1b2434 0%, #0b101b 100%);
+    border: 1px solid rgba(215, 228, 250, 0.34);
+    border-top: none;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%);
+    transition: transform 220ms ease, border-color 220ms ease;
+}
+
+#about .hof-ribbon-tail.tail-left {
+    transform: rotate(11deg) translateX(0.05rem);
+}
+
+#about .hof-ribbon-tail.tail-right {
+    transform: rotate(-11deg) translateX(-0.05rem);
+}
+
+#about .hof-preview-item:hover .hof-ribbon-tail {
+    border-color: var(--main-color);
+}
+
+#about .hof-preview-item:hover .hof-ribbon-tail.tail-left {
+    transform: rotate(14deg) translateY(1px);
+}
+
+#about .hof-preview-item:hover .hof-ribbon-tail.tail-right {
+    transform: rotate(-14deg) translateY(1px);
+}
+
+#about .hof-official-logo {
+    width: 1.55rem;
+    height: 1.55rem;
+    object-fit: contain;
+    display: block;
+}
+
+#about .hof-official-logo.logo-kaggle {
+    width: 1.85rem;
+    height: 1.85rem;
+}
+
+body.light-mode #about .hof-preview-thumb {
+    border-color: rgba(0, 0, 0, 0.16);
+}
+
+body.light-mode #about .hof-preview-item:hover .hof-preview-thumb {
+    border-color: #000000;
+}
+
+body.light-mode #about .hof-issuer-badge {
+    background: radial-gradient(circle at 30% 25%, #ffffff 0%, #eef1f6 75%, #dfe4ec 100%);
+    border: 1.5px solid rgba(0, 0, 0, 0.35);
+    outline: 2px solid rgba(255, 255, 255, 0.95);
+    box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.16),
+        inset 0 0 0 2px rgba(0, 0, 0, 0.06);
+}
+
+body.light-mode #about .hof-preview-item:hover .hof-issuer-badge {
+    border-color: #000000;
+}
+
+body.light-mode #about .hof-ribbon-tail {
+    background: linear-gradient(180deg, #e7ebf2 0%, #cfd6e0 100%);
+    border-color: rgba(0, 0, 0, 0.28);
+}
+
+body.light-mode #about .hof-preview-item:hover .hof-ribbon-tail {
+    border-color: #000000;
+}
+
+body.light-mode #about .hof-official-logo.logo-anthropic {
+    filter: invert(1);
+}
+
+/* Single row on mobile as well, scaled cleanly to fit */
+@media (max-width: 768px) {
+    #about .about-hof-glass-box {
+        padding: 0;
+        /* was 1.1rem 0.9rem 1.8rem */
+    }
+
+    #about .about-hof-wall {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 0.55rem;
+    }
+
+    #about .hof-preview-thumb {
+        border-width: 1.5px;
+        border-radius: 0.4rem;
+    }
+
+    #about .hof-medal-wrap {
+        margin-top: -0.95rem;
+    }
+
+    #about .hof-issuer-badge {
+        width: 2.1rem;
+        height: 2.1rem;
+        outline-width: 1.5px;
+    }
+
+    #about .hof-official-logo {
+        width: 1.05rem;
+        height: 1.05rem;
+    }
+
+    #about .hof-official-logo.logo-kaggle {
+        width: 1.25rem;
+        height: 1.25rem;
+    }
+
+    #about .hof-ribbon-tails {
+        gap: 0.16rem;
+        margin-top: -0.18rem;
+    }
+
+    #about .hof-ribbon-tail {
+        width: 0.48rem;
+        height: 0.82rem;
+    }
+}
+
+/* Global pure-white <strong>/<b> in dark mode, pure black in light mode */
+:is(html, body):not(.light-mode) strong,
+:is(html, body):not(.light-mode) b,
+:is(html, body):not(.light-mode) #about .about-content p strong,
+:is(html, body):not(.light-mode) .project-card p strong {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    font-weight: 600 !important;
+    opacity: 1 !important;
+}
+
+:is(html, body).light-mode strong,
+:is(html, body).light-mode b,
+:is(html, body).light-mode #about .about-content p strong,
+:is(html, body).light-mode .project-card p strong {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    font-weight: 600 !important;
+    opacity: 1 !important;
+}
+
+@media (max-width: 768px) {
+    #about .about-hof-glass-box {
+        padding: 0;
+    }
+
+    #about .about-hof-wall {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 1.4rem 0.75rem;
+        align-items: start;
+    }
+
+    #about .about-hof-wall .hof-preview-item {
+        grid-column: span 2;
+    }
+
+    #about .about-hof-wall .hof-preview-item:nth-child(4) {
+        grid-column: 2 / span 2;
+    }
+
+    #about .about-hof-wall .hof-preview-item:nth-child(5) {
+        grid-column: 4 / span 2;
+    }
+
+    #about .hof-preview-thumb {
+        border-width: 1.5px;
+        border-radius: 0.45rem;
+    }
+
+    #about .hof-medal-wrap {
+        margin-top: -1.1rem;
+    }
+
+    #about .hof-issuer-badge {
+        width: 2.35rem;
+        height: 2.35rem;
+        outline-width: 1.5px;
+    }
+
+    #about .hof-official-logo {
+        width: 1.15rem;
+        height: 1.15rem;
+    }
+
+    #about .hof-official-logo.logo-kaggle {
+        width: 1.38rem;
+        height: 1.38rem;
+    }
+
+    #about .hof-ribbon-tails {
+        gap: 0.18rem;
+        margin-top: -0.2rem;
+    }
+
+    #about .hof-ribbon-tail {
+        width: 0.54rem;
+        height: 0.92rem;
+    }
+}
+
+/* ==========================================================
+   #PROJECTS — MATCH HOME SCREEN LIGHT MODE BUTTONS & HOVER
+   (DARK MODE UNCHANGED)
+   ========================================================== */
+
+body.light-mode #projects .project-links a.project-btn,
+body.light-mode #projects a.project-btn,
+body.light-mode #projects a.archive-btn {
+    background-color: rgba(255, 255, 255, 0.28) !important;
+    background-image: var(--home-glass-light) !important;
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    border: 1px solid rgba(0, 0, 0, 0.22) !important;
+    backdrop-filter: blur(26px) saturate(145%) !important;
+    -webkit-backdrop-filter: blur(26px) saturate(145%) !important;
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.10),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.55) !important;
+    opacity: 1 !important;
+}
+
+body.light-mode #projects .project-links a.project-btn span,
+body.light-mode #projects .project-links a.project-btn i,
+body.light-mode #projects a.project-btn span,
+body.light-mode #projects a.project-btn i,
+body.light-mode #projects a.archive-btn span,
+body.light-mode #projects a.archive-btn i {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    opacity: 1 !important;
+}
+
+body.light-mode #projects .project-links a.project-btn:hover,
+body.light-mode #projects .project-links a.project-btn:focus,
+body.light-mode #projects a.project-btn:hover,
+body.light-mode #projects a.project-btn:focus,
+body.light-mode #projects a.archive-btn:hover,
+body.light-mode #projects a.archive-btn:focus {
+    background-color: rgba(0, 0, 0, 0.08) !important;
+    background-image: var(--home-glass-light) !important;
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    border-color: rgba(0, 0, 0, 0.42) !important;
+    transform: translateY(-3px) !important;
+    opacity: 1 !important;
+}
+
+body.light-mode #projects .project-links a.project-btn:hover *,
+body.light-mode #projects .project-links a.project-btn:focus *,
+body.light-mode #projects a.project-btn:hover *,
+body.light-mode #projects a.project-btn:focus *,
+body.light-mode #projects a.archive-btn:hover *,
+body.light-mode #projects a.archive-btn:focus * {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    opacity: 1 !important;
+}
+
+body.light-mode #projects .project-links a.project-btn:active,
+body.light-mode #projects a.project-btn:active,
+body.light-mode #projects a.archive-btn:active {
+    transform: translateY(-1px) !important;
+}
+
+/* ==========================================================
+   NON-HOME SECTIONS (#about, #projects, #certifications,
+   #blog, #contact & archive) — DARK MODE RESTORE FIX
+   (#home intentionally untouched)
+   ========================================================== */
+
+body:not(.light-mode):not(:has(#home)) {
+    --bg-color: #010206;
+    --second-bg-color: #010206;
+    --text-color: #e4e7f0e2;
+    --main-color: #ffffff;
+    --heading-color: #ffffff;
+    color: #e4e7f0e2 !important;
+}
+
+body:not(.light-mode) #about,
+body:not(.light-mode) #about *,
+body:not(.light-mode) #projects,
+body:not(.light-mode) #projects *,
+body:not(.light-mode) .archive-section,
+body:not(.light-mode) .archive-section *,
+body:not(.light-mode) #certifications,
+body:not(.light-mode) #certifications *,
+body:not(.light-mode) #blog,
+body:not(.light-mode) #blog *,
+body:not(.light-mode) #contact,
+body:not(.light-mode) #contact * {
+    opacity: 1;
+}
+
+/* Keep reveal states visible in dark mode after toggling off light mode */
+body:not(.light-mode) #about .heading,
+body:not(.light-mode) #about .about-content>h3,
+body:not(.light-mode) #about .about-content>p,
+body:not(.light-mode) #about .about-credentials,
+body:not(.light-mode) #projects>.heading,
+body:not(.light-mode) #projects>.projects-container,
+body:not(.light-mode) #certifications>.heading,
+body:not(.light-mode) #certifications>.projects-container,
+body:not(.light-mode) #blog>.heading,
+body:not(.light-mode) #blog>.projects-container,
+body:not(.light-mode) #contact>.heading,
+body:not(.light-mode) #contact .contact-left.contact-box,
+body:not(.light-mode) #contact .contact-right.contact-box {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+}
+
+/* Restore dark-mode text colors across those sections */
+body:not(.light-mode) #about .heading,
+body:not(.light-mode) #about .about-content h3,
+body:not(.light-mode) #projects .heading,
+body:not(.light-mode) #projects .project-content h3,
+body:not(.light-mode) #projects .project-text-details h3,
+body:not(.light-mode) #projects .project-year,
+body:not(.light-mode) #certifications .heading,
+body:not(.light-mode) #certifications .project-text-details h3,
+body:not(.light-mode) #certifications .project-year,
+body:not(.light-mode) #blog .heading,
+body:not(.light-mode) #blog .project-content h3,
+body:not(.light-mode) #blog .project-year,
+body:not(.light-mode) #contact .heading,
+body:not(.light-mode) #contact form .form-group label,
+body:not(.light-mode) #contact .info-content h4 {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+body:not(.light-mode) #about .about-content p,
+body:not(.light-mode) #projects .project-content p,
+body:not(.light-mode) #projects .project-text-details p,
+body:not(.light-mode) #certifications .project-text-details p,
+body:not(.light-mode) #blog .project-content p,
+body:not(.light-mode) #contact .info-content p {
+    color: #e4e7f0e2 !important;
+    -webkit-text-fill-color: #e4e7f0e2 !important;
+}
+
+/* Restore dark-mode inputs, cards, and borders after light mode */
+body:not(.light-mode) #contact form .input-field input,
+body:not(.light-mode) #contact form .textarea-field textarea {
+    background: rgba(0, 0, 0, 0.3) !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    border: 1px solid rgba(230, 241, 255, 0.4) !important;
+}
+
+body:not(.light-mode) #contact form .input-field input::placeholder,
+body:not(.light-mode) #contact form .textarea-field textarea::placeholder {
+    color: rgba(255, 255, 255, 0.5) !important;
+    -webkit-text-fill-color: rgba(255, 255, 255, 0.5) !important;
+}
+
+body:not(.light-mode) #projects>.projects-container.skills-matrix-container,
+body:not(.light-mode) #certifications>.projects-container.skills-matrix-container,
+body:not(.light-mode) #blog>.projects-container.skills-matrix-container,
+body:not(.light-mode) #contact .contact-left.contact-box,
+body:not(.light-mode) #contact .contact-right.contact-box {
+    border-color: #ffffff !important;
+}
+
+/* Ensure Tech Stack blocks, labels, text, and icons stay visible */
+.project-tech-logos,
+.archive-section .project-tech-logos,
+#projects .project-tech-logos {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 1rem !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+.project-tech-logos strong,
+.project-tech-logos span,
+.project-tech-logos i,
+.archive-section p strong {
+    display: inline-flex !important;
+    align-items: center !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+body:not(.light-mode) .project-tech-logos strong,
+body:not(.light-mode) .project-tech-logos span,
+body:not(.light-mode) .project-tech-logos i,
+body:not(.light-mode) .archive-section p,
+body:not(.light-mode) .archive-section p strong {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+body.light-mode .project-tech-logos strong,
+body.light-mode .project-tech-logos span,
+body.light-mode .project-tech-logos i,
+body.light-mode .archive-section p,
+body.light-mode .archive-section p strong {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+}
+
+.archive-section .animate.scroll {
+    width: 0 !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    z-index: -1 !important;
+}
+
+/* ==========================================================
+   MOBILE ONLY: PUSH CERTIFICATE LOGO FARTHEST RIGHT ON 1 LINE
+   ========================================================== */
+
+@media (max-width: 768px) {
+
+    #certifications .cert-title-row,
+    .certifications .cert-title-row {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        width: 100% !important;
+        gap: 0.75rem !important;
+    }
+
+    #certifications .cert-title-row>span:first-child,
+    .certifications .cert-title-row>span:first-child {
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        text-align: left !important;
+    }
+
+    #certifications .cert-title-row .issuer-badge,
+    .certifications .cert-title-row .issuer-badge {
+        margin-left: auto !important;
+        flex-shrink: 0 !important;
+    }
+
+    #certifications .cert-title-row .issuer-badge img,
+    .certifications .cert-title-row .issuer-badge img {
+        display: block !important;
+        margin-left: auto !important;
+    }
+}
+
+/* ==========================================================
+   CERTIFICATIONS & CERTIFICATES.HTML — KEEP BULLET, TITLE+LOGO
+   TOGETHER (2-LINE TITLE OK, YEAR BELOW) + HOME LIGHT MODE
+   BUTTONS & BACKGROUND
+   ========================================================== */
+
+/* 1. Keep bullet untouched, keep title + logo together, year below */
+@media (max-width: 768px) {
+
+    #certifications .project-text-details h3,
+    .certifications .project-text-details h3 {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 0.45rem !important;
+        text-align: center !important;
+    }
+
+    #certifications .project-text-details h3 .cert-title-row,
+    .certifications .project-text-details h3 .cert-title-row {
+        display: inline !important;
+        width: auto !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    #certifications .project-text-details h3 .cert-title-row>span:first-child,
+    .certifications .project-text-details h3 .cert-title-row>span:first-child {
+        display: inline !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    #certifications .project-text-details h3 .cert-title-row .issuer-badge,
+    .certifications .project-text-details h3 .cert-title-row .issuer-badge {
+        display: inline-flex !important;
+        vertical-align: middle !important;
+        align-items: center !important;
+        justify-content: center !important;
+        margin-left: 0.45rem !important;
+        margin-right: 0 !important;
+        float: none !important;
+    }
+
+    #certifications .project-text-details h3 .project-year,
+    .certifications .project-text-details h3 .project-year {
+        display: block !important;
+        float: none !important;
+        margin: 0 !important;
+        text-align: center !important;
+    }
+}
+
+/* 2. Light Mode Background — Match Home Page Light Mode */
+html.light-mode:has(#certifications):not(:has(#home)),
+body.light-mode:has(#certifications):not(:has(#home)),
+body.light-mode #certifications,
+body.light-mode .certifications {
+    background: var(--bg-color) !important;
+    background-image: none !important;
+}
+
+/* 3. Light Mode Buttons & Button Backgrounds — Match Home Page Light Mode */
+body.light-mode #certifications .btn,
+body.light-mode #certifications a.btn,
+body.light-mode #certifications a.project-btn,
+body.light-mode #certifications a.archive-btn,
+body.light-mode #certifications button,
+body.light-mode .certifications .btn,
+body.light-mode .certifications a.btn,
+body.light-mode .certifications a.project-btn,
+body.light-mode .certifications a.archive-btn,
+body.light-mode .certifications button {
+    background-color: rgba(255, 255, 255, 0.28) !important;
+    background-image: var(--home-glass-light) !important;
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    border: 1px solid rgba(0, 0, 0, 0.22) !important;
+    backdrop-filter: blur(26px) saturate(145%) !important;
+    -webkit-backdrop-filter: blur(26px) saturate(145%) !important;
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.10),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.55) !important;
+    opacity: 1 !important;
+}
+
+body.light-mode #certifications .btn span,
+body.light-mode #certifications .btn i,
+body.light-mode #certifications a.btn span,
+body.light-mode #certifications a.btn i,
+body.light-mode #certifications a.project-btn span,
+body.light-mode #certifications a.project-btn i,
+body.light-mode #certifications a.archive-btn span,
+body.light-mode #certifications a.archive-btn i,
+body.light-mode #certifications button span,
+body.light-mode #certifications button i,
+body.light-mode .certifications .btn span,
+body.light-mode .certifications .btn i,
+body.light-mode .certifications a.btn span,
+body.light-mode .certifications a.btn i,
+body.light-mode .certifications a.project-btn span,
+body.light-mode .certifications a.project-btn i,
+body.light-mode .certifications a.archive-btn span,
+body.light-mode .certifications a.archive-btn i,
+body.light-mode .certifications button span,
+body.light-mode .certifications button i {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    opacity: 1 !important;
+}
+
+body.light-mode #certifications .btn:hover,
+body.light-mode #certifications .btn:focus,
+body.light-mode #certifications a.btn:hover,
+body.light-mode #certifications a.btn:focus,
+body.light-mode #certifications a.project-btn:hover,
+body.light-mode #certifications a.project-btn:focus,
+body.light-mode #certifications a.archive-btn:hover,
+body.light-mode #certifications a.archive-btn:focus,
+body.light-mode #certifications button:hover,
+body.light-mode #certifications button:focus,
+body.light-mode .certifications .btn:hover,
+body.light-mode .certifications .btn:focus,
+body.light-mode .certifications a.btn:hover,
+body.light-mode .certifications a.btn:focus,
+body.light-mode .certifications a.project-btn:hover,
+body.light-mode .certifications a.project-btn:focus,
+body.light-mode .certifications a.archive-btn:hover,
+body.light-mode .certifications a.archive-btn:focus,
+body.light-mode .certifications button:hover,
+body.light-mode .certifications button:focus {
+    background-color: rgba(0, 0, 0, 0.08) !important;
+    background-image: var(--home-glass-light) !important;
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    border-color: rgba(0, 0, 0, 0.42) !important;
+    transform: translateY(-3px) !important;
+    opacity: 1 !important;
+}
+
+body.light-mode #certifications .btn:hover *,
+body.light-mode #certifications a.btn:hover *,
+body.light-mode #certifications a.project-btn:hover *,
+body.light-mode #certifications a.archive-btn:hover *,
+body.light-mode #certifications button:hover *,
+body.light-mode .certifications .btn:hover *,
+body.light-mode .certifications a.btn:hover *,
+body.light-mode .certifications a.project-btn:hover *,
+body.light-mode .certifications a.archive-btn:hover *,
+body.light-mode .certifications button:hover * {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    opacity: 1 !important;
+}
+
+/* ==========================================================
+   WRITINGS (#blog), LET'S CONNECT (#contact), SEND MESSAGE
+   BUTTON (SIZE + FONT) & FOOTER ARROW — LIGHT MODE PARITY
+   ========================================================== */
+
+/* 1. Light Mode Section & Page Background Parity (#blog & #contact) */
+html.light-mode:has(#blog):not(:has(#home)),
+body.light-mode:has(#blog):not(:has(#home)),
+html.light-mode:has(#contact):not(:has(#home)),
+body.light-mode:has(#contact):not(:has(#home)),
+body.light-mode #blog,
+body.light-mode #contact {
+    background: var(--bg-color) !important;
+    background-image: none !important;
+}
+
+/* 2. Light Mode Glassy Buttons in Writings & Contact */
+body.light-mode #blog a.project-btn,
+body.light-mode #blog .btn,
+body.light-mode #contact .btn,
+body.light-mode #contact .project-btn,
+body.light-mode #contact button[type="submit"] {
+    background-color: rgba(255, 255, 255, 0.28) !important;
+    background-image: var(--home-glass-light) !important;
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    border: 1px solid rgba(0, 0, 0, 0.22) !important;
+    backdrop-filter: blur(26px) saturate(145%) !important;
+    -webkit-backdrop-filter: blur(26px) saturate(145%) !important;
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.10),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.55) !important;
+    opacity: 1 !important;
+}
+
+body.light-mode #blog a.project-btn span,
+body.light-mode #blog a.project-btn i,
+body.light-mode #blog .btn span,
+body.light-mode #blog .btn i,
+body.light-mode #contact .btn span,
+body.light-mode #contact .btn i,
+body.light-mode #contact .project-btn span,
+body.light-mode #contact .project-btn i,
+body.light-mode #contact button[type="submit"] span,
+body.light-mode #contact button[type="submit"] i {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    opacity: 1 !important;
+}
+
+body.light-mode #blog a.project-btn:hover,
+body.light-mode #blog .btn:hover,
+body.light-mode #contact .btn:hover,
+body.light-mode #contact .project-btn:hover,
+body.light-mode #contact button[type="submit"]:hover {
+    background-color: rgba(0, 0, 0, 0.08) !important;
+    background-image: var(--home-glass-light) !important;
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    border-color: rgba(0, 0, 0, 0.42) !important;
+    transform: translateY(-3px) !important;
+    opacity: 1 !important;
+}
+
+/* 3. Bigger Box & Font Size for "Send Message" Button */
+#contact .btn-box.btns .btn,
+#contact .btn-box.btns .project-btn,
+#contact button[type="submit"] {
+    padding: 1.35rem 2.8rem !important;
+    min-height: 5.2rem !important;
+    font-size: 1.75rem !important;
+    gap: 0.75rem !important;
+    border-radius: 5rem !important;
+}
+
+#contact .btn-box.btns .btn span,
+#contact .btn-box.btns .project-btn span,
+#contact button[type="submit"] span {
+    font-size: 1.75rem !important;
+    font-weight: 600 !important;
+}
+
+#contact .btn-box.btns .btn i,
+#contact .btn-box.btns .project-btn i,
+#contact button[type="submit"] i {
+    font-size: 2rem !important;
+}
+
+/* 4. Light Mode Footer Arrow (.footer-iconTop a / .footer-arrow) */
+body.light-mode .footer .footer-iconTop a,
+body.light-mode .footer .footer-arrow {
+    background-color: rgba(255, 255, 255, 0.28) !important;
+    background-image: var(--home-glass-light) !important;
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    border: 1px solid rgba(0, 0, 0, 0.22) !important;
+    backdrop-filter: blur(26px) saturate(145%) !important;
+    -webkit-backdrop-filter: blur(26px) saturate(145%) !important;
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.10),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.55) !important;
+    opacity: 1 !important;
+}
+
+body.light-mode .footer .footer-iconTop a i,
+body.light-mode .footer .footer-arrow i {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    opacity: 1 !important;
+}
+
+body.light-mode .footer .footer-iconTop a:hover,
+body.light-mode .footer .footer-arrow:hover {
+    background-color: rgba(0, 0, 0, 0.08) !important;
+    background-image: var(--home-glass-light) !important;
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    border-color: rgba(0, 0, 0, 0.42) !important;
+    transform: translateY(-3px) !important;
+    opacity: 1 !important;
+}
