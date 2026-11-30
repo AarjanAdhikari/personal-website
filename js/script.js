@@ -2,43 +2,29 @@ const menuIcon = document.querySelector("#menu-icon")
 const navbar = document.querySelector(".navbar")
 const themeToggle = document.querySelector("#theme-toggle")
 
-// Enhanced Theme toggle functionality with smooth transitions
+// Light Mode is always the default
 function loadTheme() {
-  const savedTheme = localStorage.getItem("theme")
+  document.documentElement.classList.add("light-mode");
+  document.body.classList.add("light-mode");
 
-  if (savedTheme === "light") {
-    document.body.classList.add("light-mode")
-  } else {
-    document.body.classList.remove("light-mode")
-  }
-
-  // Update particles color based on theme
-  updateParticlesColor()
+  updateParticlesColor();
 }
 
-// Smooth theme toggle with enhanced animations
+// Theme toggle — switches only for the current page session
 themeToggle.onclick = () => {
-  // Add transition class for smooth theme switching
-  document.body.style.transition = 'all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+  document.body.style.transition =
+    'all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
 
-  document.body.classList.toggle("light-mode")
+  document.body.classList.toggle("light-mode");
+  document.documentElement.classList.toggle("light-mode");
 
-  // Save user preference to localStorage
-  if (document.body.classList.contains("light-mode")) {
-    localStorage.setItem("theme", "light")
-  } else {
-    localStorage.setItem("theme", "dark")
-  }
+  updateParticlesColor();
+  updateSpotlightColor();
 
-  // Update particles and spotlight
-  updateParticlesColor()
-  updateSpotlightColor()
-
-  // Remove transition after animation completes
   setTimeout(() => {
-    document.body.style.transition = ''
-  }, 500)
-}
+    document.body.style.transition = '';
+  }, 500);
+};
 
 // Load saved theme when page loads
 document.addEventListener("DOMContentLoaded", loadTheme)
