@@ -8282,3 +8282,2430 @@ body.light-mode .footer .footer-arrow:hover {
     transform: translateY(-3px) !important;
     opacity: 1 !important;
 }
+
+/* ==========================================================
+   DARK MODE ONLY — MATCH THE HOMEPAGE REVEAL
+   Applies to: About, Projects, Certificates, Writings,
+   Contact and Footer.
+   Light mode and Home page remain untouched.
+   ========================================================== */
+
+/* Make custom animation values smoothly interpolated */
+@property --dark-reveal-opacity {
+    syntax: "<number>";
+    inherits: false;
+    initial-value: 1;
+}
+
+@property --dark-reveal-y {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+}
+
+/* Same fade + upward movement as the homepage */
+@keyframes darkHomeSectionReveal {
+    from {
+        --dark-reveal-opacity: 0;
+        --dark-reveal-y: 22px;
+    }
+
+    to {
+        --dark-reveal-opacity: 1;
+        --dark-reveal-y: 0px;
+    }
+}
+
+/* ----------------------------------------------------------
+   1. INITIAL STATE — DARK MODE ONLY
+   ---------------------------------------------------------- */
+
+body:not(.light-mode) #about .heading,
+body:not(.light-mode) #about .about-content>h3,
+body:not(.light-mode) #about .about-content>p,
+body:not(.light-mode) #about .about-credentials,
+
+body:not(.light-mode) #projects>.heading,
+body:not(.light-mode) #projects>.projects-container,
+
+body:not(.light-mode) #certifications>.heading,
+body:not(.light-mode) #certifications>.projects-container,
+
+body:not(.light-mode) #blog>.heading,
+body:not(.light-mode) #blog>.projects-container,
+
+body:not(.light-mode) #contact>.heading,
+body:not(.light-mode) #contact .contact-left.contact-box,
+body:not(.light-mode) #contact .contact-right.contact-box,
+
+body:not(.light-mode) .footer .footer-text,
+body:not(.light-mode) .footer .footer-iconTop {
+    --dark-reveal-opacity: 0;
+    --dark-reveal-y: 22px;
+
+    opacity: var(--dark-reveal-opacity) !important;
+    translate: 0 var(--dark-reveal-y) !important;
+}
+
+/* ----------------------------------------------------------
+   2. RUN THE REVEAL WHEN EACH SECTION GETS show-animate
+   ---------------------------------------------------------- */
+
+body:not(.light-mode) #about.show-animate .heading,
+body:not(.light-mode) #about.show-animate .about-content>h3,
+body:not(.light-mode) #about.show-animate .about-content>p,
+body:not(.light-mode) #about.show-animate .about-credentials,
+
+body:not(.light-mode) #projects.show-animate>.heading,
+body:not(.light-mode) #projects.show-animate>.projects-container,
+
+body:not(.light-mode) #certifications.show-animate>.heading,
+body:not(.light-mode) #certifications.show-animate>.projects-container,
+
+body:not(.light-mode) #blog.show-animate>.heading,
+body:not(.light-mode) #blog.show-animate>.projects-container,
+
+body:not(.light-mode) #contact.show-animate>.heading,
+body:not(.light-mode) #contact.show-animate .contact-left.contact-box,
+body:not(.light-mode) #contact.show-animate .contact-right.contact-box,
+
+body:not(.light-mode) .footer.show-animate .footer-text,
+body:not(.light-mode) .footer.show-animate .footer-iconTop {
+    animation: darkHomeSectionReveal 4s cubic-bezier(0.16, 1, 0.3, 1) both !important;
+}
+
+/* ----------------------------------------------------------
+   3. MATCH THE HOMEPAGE'S STAGGERED TIMING
+   ---------------------------------------------------------- */
+
+/* About */
+body:not(.light-mode) #about.show-animate .heading,
+body:not(.light-mode) #projects.show-animate>.heading,
+body:not(.light-mode) #certifications.show-animate>.heading,
+body:not(.light-mode) #blog.show-animate>.heading,
+body:not(.light-mode) #contact.show-animate>.heading,
+body:not(.light-mode) .footer.show-animate .footer-text {
+    animation-delay: 0.1s !important;
+}
+
+body:not(.light-mode) #about.show-animate .about-content>h3,
+body:not(.light-mode) #projects.show-animate>.projects-container,
+body:not(.light-mode) #certifications.show-animate>.projects-container,
+body:not(.light-mode) #blog.show-animate>.projects-container,
+body:not(.light-mode) .footer.show-animate .footer-iconTop {
+    animation-delay: 0.2s !important;
+}
+
+body:not(.light-mode) #about.show-animate .about-content>p {
+    animation-delay: 0.3s !important;
+}
+
+body:not(.light-mode) #about.show-animate .about-credentials {
+    animation-delay: 0.4s !important;
+}
+
+/* Contact */
+body:not(.light-mode) #contact.show-animate .contact-left.contact-box {
+    animation-delay: 0.18s !important;
+}
+
+body:not(.light-mode) #contact.show-animate .contact-right.contact-box {
+    animation-delay: 0.26s !important;
+}
+
+/* ----------------------------------------------------------
+   4. REMOVE FOOTER'S OLD BLACK SWEEP OVERLAYS
+   ---------------------------------------------------------- */
+
+body:not(.light-mode) .footer .animate.scroll {
+    display: none !important;
+    animation: none !important;
+    transition: none !important;
+}
+
+/* ----------------------------------------------------------
+   5. RESPECT REDUCED-MOTION SETTINGS
+   ---------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    body:not(.light-mode) #about .heading,
+    body:not(.light-mode) #about .about-content>h3,
+    body:not(.light-mode) #about .about-content>p,
+    body:not(.light-mode) #about .about-credentials,
+
+    body:not(.light-mode) #projects>.heading,
+    body:not(.light-mode) #projects>.projects-container,
+
+    body:not(.light-mode) #certifications>.heading,
+    body:not(.light-mode) #certifications>.projects-container,
+
+    body:not(.light-mode) #blog>.heading,
+    body:not(.light-mode) #blog>.projects-container,
+
+    body:not(.light-mode) #contact>.heading,
+    body:not(.light-mode) #contact .contact-left.contact-box,
+    body:not(.light-mode) #contact .contact-right.contact-box,
+
+    body:not(.light-mode) .footer .footer-text,
+    body:not(.light-mode) .footer .footer-iconTop {
+        animation: none !important;
+
+        --dark-reveal-opacity: 1;
+        --dark-reveal-y: 0px;
+
+        opacity: 1 !important;
+        translate: 0 0 !important;
+    }
+}
+
+/* ================================================================
+   PORTFOLIO — FINAL COMPLETE LAYOUT UPDATE
+   Home • Projects • Certifications • Writings • Contact
+   Desktop + Mobile
+   ================================================================ */
+
+
+/* ================================================================
+   1. HOME — DOWNLOAD RÉSUMÉ BUTTON
+   Same height as Let's Talk, retaining its original 150px width.
+   ================================================================ */
+
+#home .home-sci a.download-resume {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: 15rem !important;
+    min-width: 15rem !important;
+    max-width: 15rem !important;
+    height: 5rem !important;
+
+    box-sizing: border-box !important;
+    padding: 0 1rem !important;
+
+    border-radius: 3rem !important;
+    white-space: nowrap !important;
+    line-height: 1 !important;
+}
+
+
+/* ================================================================
+   2. HOME — MOBILE LAYOUT
+   Résumé directly below Let's Talk / Projects.
+   Résumé and all four social icons stay on one row.
+   Slightly shift the row to the right.
+   ================================================================ */
+
+@media (max-width: 520px) {
+
+    /* Stack Home content and social row vertically */
+    #home {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+
+        gap: 0 !important;
+        padding: 10rem 4% 4rem !important;
+        box-sizing: border-box !important;
+    }
+
+    #home .home-content {
+        width: 100% !important;
+        max-width: 60rem !important;
+        margin: 0 auto !important;
+    }
+
+    /* Keep the two main buttons together */
+    #home .home-content .btn-box {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+
+        width: min(34.5rem, 100%) !important;
+        max-width: 100% !important;
+
+        margin: 0 auto !important;
+    }
+
+    /* Résumé + social icons */
+    #home .home-sci {
+        position: relative !important;
+
+        top: auto !important;
+        right: auto !important;
+        bottom: auto !important;
+        left: auto !important;
+
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+
+        align-items: center !important;
+        justify-content: flex-start !important;
+
+        width: min(34.5rem, 100%) !important;
+        max-width: 34.5rem !important;
+
+        margin: 1.7rem auto 0 !important;
+        padding: 0 0 0 0.4rem !important;
+
+        gap: 0.35rem !important;
+        transform: translateX(0.2rem) !important;
+
+        box-sizing: border-box !important;
+    }
+
+    /* Résumé dimensions */
+    #home .home-sci a.download-resume {
+        width: 15rem !important;
+        min-width: 15rem !important;
+        max-width: 15rem !important;
+        height: 5rem !important;
+
+        flex: 0 0 15rem !important;
+        flex-shrink: 0 !important;
+
+        padding: 0 0.5rem !important;
+        font-size: 1.25rem !important;
+
+        border-radius: 3rem !important;
+        white-space: nowrap !important;
+    }
+
+    /* Slightly larger social media circles */
+    #home .home-sci a:not(.download-resume) {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+
+        width: 3.6rem !important;
+        min-width: 3.6rem !important;
+        max-width: 3.6rem !important;
+        height: 3.6rem !important;
+
+        flex: 0 0 3.6rem !important;
+        flex-shrink: 0 !important;
+
+        border-radius: 50% !important;
+    }
+
+    #home .home-sci a:not(.download-resume) i {
+        font-size: 2rem !important;
+    }
+
+    /* Remove the old reveal overlay from the social row */
+    #home .home-sci span.animate {
+        display: none !important;
+    }
+}
+
+
+/* Extra-small phones: keep all five items on one line */
+@media (max-width: 360px) {
+
+    #home .home-sci {
+        gap: 0.2rem !important;
+        padding-left: 0.2rem !important;
+    }
+
+    #home .home-sci a:not(.download-resume) {
+        width: 3.3rem !important;
+        min-width: 3.3rem !important;
+        max-width: 3.3rem !important;
+        height: 3.3rem !important;
+        flex-basis: 3.3rem !important;
+    }
+
+    #home .home-sci a:not(.download-resume) i {
+        font-size: 1.85rem !important;
+    }
+}
+
+
+/* ================================================================
+   3. PROJECTS — CENTER PROJECT TITLES
+   Keep each year on the right.
+   ================================================================ */
+
+#projects .project-text-details>h3 {
+    position: relative !important;
+    display: block !important;
+
+    width: 100% !important;
+    box-sizing: border-box !important;
+
+    padding-left: 5rem !important;
+    padding-right: 5rem !important;
+
+    text-align: center !important;
+    line-height: 1.4 !important;
+}
+
+/* Preserve the existing title bullet */
+#projects .project-text-details>h3::before {
+    position: absolute !important;
+    left: 0.2rem !important;
+    top: 0.05em !important;
+    margin: 0 !important;
+}
+
+/* Keep project year at the far right */
+#projects .project-text-details>h3>.project-year {
+    position: absolute !important;
+
+    top: 0 !important;
+    right: 0 !important;
+
+    display: inline-block !important;
+    float: none !important;
+
+    margin: 0 !important;
+    white-space: nowrap !important;
+}
+
+
+/* ================================================================
+   4. PROJECTS — LIVE SITE + GITHUB BUTTONS
+   15rem wide × 5rem high on desktop.
+   One single horizontal row on desktop and mobile.
+   Slightly larger text. No wrapping.
+   ================================================================ */
+
+#projects .project-links {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+
+    align-items: center !important;
+    justify-content: flex-start !important;
+
+    width: 100% !important;
+    max-width: 100% !important;
+
+    gap: 1rem !important;
+}
+
+#projects .project-links>a.project-btn {
+    display: inline-flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: 15rem !important;
+    min-width: 15rem !important;
+    max-width: 15rem !important;
+    height: 5rem !important;
+
+    flex: 0 0 15rem !important;
+
+    box-sizing: border-box !important;
+    padding: 0 0.7rem !important;
+
+    gap: 0.35rem !important;
+
+    border-radius: 3rem !important;
+
+    font-size: 1.65rem !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+
+    white-space: nowrap !important;
+    text-align: center !important;
+}
+
+/* Keep icons and labels inside their buttons */
+#projects .project-links>a.project-btn span {
+    display: inline-block !important;
+    flex: 0 0 auto !important;
+
+    white-space: nowrap !important;
+    line-height: 1 !important;
+}
+
+#projects .project-links>a.project-btn i {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    flex: 0 0 auto !important;
+    font-size: 1.9rem !important;
+    line-height: 1 !important;
+}
+
+#projects .project-links>a.project-btn i.custom-arrow {
+    font-size: 1.7rem !important;
+    margin-left: 0.1rem !important;
+}
+
+
+/* ================================================================
+   5. PROJECTS — PROJECT ARCHIVE BUTTON
+   Same dimensions and single-line text.
+   ================================================================ */
+
+#projects a.archive-btn {
+    display: inline-flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: 15rem !important;
+    min-width: 15rem !important;
+    max-width: 15rem !important;
+    height: 5rem !important;
+
+    box-sizing: border-box !important;
+    padding: 0 0.7rem !important;
+
+    gap: 0.45rem !important;
+
+    border-radius: 3rem !important;
+
+    font-size: 1.55rem !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+
+    white-space: nowrap !important;
+    text-align: center !important;
+}
+
+#projects a.archive-btn span,
+#projects a.archive-btn i {
+    display: inline-flex !important;
+    align-items: center !important;
+
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+}
+
+
+/* ================================================================
+   6. PROJECTS — MOBILE BUTTON ROW
+   Live Site and GitHub remain side-by-side.
+   ================================================================ */
+
+@media (max-width: 768px) {
+
+    #projects .project-links {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+
+        align-items: center !important;
+        justify-content: center !important;
+
+        width: 100% !important;
+        max-width: 31rem !important;
+
+        margin-left: auto !important;
+        margin-right: auto !important;
+
+        gap: 0.7rem !important;
+    }
+
+    #projects .project-links>a.project-btn {
+        width: calc(50% - 0.35rem) !important;
+        min-width: 0 !important;
+        max-width: 15rem !important;
+        height: 5rem !important;
+
+        flex: 1 1 0 !important;
+
+        padding: 0 0.35rem !important;
+        gap: 0.25rem !important;
+
+        font-size: 1.5rem !important;
+    }
+
+    #projects .project-links>a.project-btn span {
+        white-space: nowrap !important;
+    }
+
+    #projects .project-links>a.project-btn i {
+        font-size: 1.75rem !important;
+    }
+
+    #projects .project-links>a.project-btn i.custom-arrow {
+        font-size: 1.55rem !important;
+    }
+
+    /* Archive stays as one centered button */
+    #projects a.archive-btn {
+        width: 15rem !important;
+        min-width: 15rem !important;
+        max-width: 15rem !important;
+        height: 5rem !important;
+
+        font-size: 1.5rem !important;
+    }
+}
+
+
+/* Narrow mobile screens */
+@media (max-width: 390px) {
+
+    #projects .project-links {
+        gap: 0.45rem !important;
+    }
+
+    #projects .project-links>a.project-btn {
+        padding: 0 0.2rem !important;
+        gap: 0.2rem !important;
+        font-size: 1.4rem !important;
+    }
+
+    #projects .project-links>a.project-btn i {
+        font-size: 1.6rem !important;
+    }
+
+    #projects .project-links>a.project-btn i.custom-arrow {
+        font-size: 1.45rem !important;
+    }
+
+    #projects .project-text-details>h3 {
+        padding-left: 4.5rem !important;
+        padding-right: 4.5rem !important;
+    }
+}
+
+
+/* ================================================================
+   7. CERTIFICATIONS — CENTER TITLES
+   Year always appears underneath.
+   Google, Anthropic, Y Combinator and other logos align far right.
+   ================================================================ */
+
+#certifications .project-text-details>h3 {
+    display: flex !important;
+    flex-direction: column !important;
+
+    align-items: stretch !important;
+    justify-content: center !important;
+
+    width: 100% !important;
+    gap: 0.5rem !important;
+
+    text-align: center !important;
+}
+
+/* Title and logo share the same row */
+#certifications .project-text-details>h3>.cert-title-row {
+    position: relative !important;
+    display: block !important;
+
+    width: 100% !important;
+    max-width: 100% !important;
+
+    box-sizing: border-box !important;
+
+    margin: 0 !important;
+    padding: 0 3.8rem !important;
+
+    text-align: center !important;
+    white-space: normal !important;
+}
+
+/* Keep the bullet on the left */
+#certifications .cert-title-row::before {
+    content: "•" !important;
+
+    position: absolute !important;
+    display: block !important;
+
+    left: 0.15rem !important;
+    top: 0.12em !important;
+
+    color: var(--main-color) !important;
+    font-size: 1.8rem !important;
+    font-weight: 900 !important;
+    line-height: 1 !important;
+}
+
+/* Center the actual certificate title */
+#certifications .cert-title-row>span:first-child {
+    display: block !important;
+
+    width: 100% !important;
+    min-width: 0 !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    text-align: center !important;
+    white-space: normal !important;
+}
+
+/* Put issuer logo at the far right */
+#certifications .cert-title-row .issuer-badge {
+    position: absolute !important;
+
+    top: 50% !important;
+    right: 0 !important;
+
+    display: inline-flex !important;
+
+    align-items: center !important;
+    justify-content: center !important;
+
+    margin: 0 !important;
+    flex-shrink: 0 !important;
+
+    transform: translateY(-50%) !important;
+    z-index: 2 !important;
+}
+
+#certifications .cert-title-row .issuer-badge img {
+    display: block !important;
+    object-fit: contain !important;
+    margin: 0 !important;
+}
+
+/* Year always goes on its own second line */
+#certifications .project-text-details>h3>.project-year {
+    position: static !important;
+
+    display: block !important;
+    order: 2 !important;
+
+    width: 100% !important;
+
+    float: none !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+
+    text-align: center !important;
+    line-height: 1.2 !important;
+}
+
+
+/* Mobile certificate title + logo layout */
+@media (max-width: 768px) {
+
+    #certifications .project-text-details>h3 {
+        display: flex !important;
+        flex-direction: column !important;
+
+        align-items: stretch !important;
+        justify-content: center !important;
+
+        gap: 0.5rem !important;
+        text-align: center !important;
+    }
+
+    #certifications .cert-title-row {
+        width: 100% !important;
+        max-width: 100% !important;
+
+        padding-left: 3.6rem !important;
+        padding-right: 3.6rem !important;
+    }
+
+    #certifications .cert-title-row .issuer-badge {
+        right: 0 !important;
+        flex-shrink: 0 !important;
+    }
+
+    #certifications .project-text-details>h3>.project-year {
+        display: block !important;
+        width: 100% !important;
+
+        order: 2 !important;
+        margin: 0 auto !important;
+
+        text-align: center !important;
+    }
+}
+
+
+/* Extra-small phones */
+@media (max-width: 390px) {
+
+    #certifications .cert-title-row {
+        padding-left: 3.2rem !important;
+        padding-right: 3.2rem !important;
+    }
+}
+
+
+/* ================================================================
+   8. WRITINGS — CENTER ARTICLE TITLES
+   Keep article years at the right.
+   Read Article buttons remain untouched.
+   ================================================================ */
+
+#blog .project-content>h3 {
+    position: relative !important;
+    display: block !important;
+
+    width: 100% !important;
+    box-sizing: border-box !important;
+
+    padding-left: 5rem !important;
+    padding-right: 5rem !important;
+
+    text-align: center !important;
+    line-height: 1.4 !important;
+}
+
+/* Preserve the existing bullet */
+#blog .project-content>h3::before {
+    position: absolute !important;
+
+    left: 0.2rem !important;
+    top: 0.05em !important;
+
+    margin: 0 !important;
+}
+
+/* Keep writing years at the right */
+#blog .project-content>h3>.project-year {
+    position: absolute !important;
+
+    top: 0 !important;
+    right: 0 !important;
+
+    display: inline-block !important;
+    float: none !important;
+
+    margin: 0 !important;
+    white-space: nowrap !important;
+}
+
+
+/* ================================================================
+   9. CONTACT — ADDITIONAL INNER GLASS BOX
+   Email, Phone and Location inside a transparent glass panel.
+   Existing outer Contact box remains intact.
+   ================================================================ */
+
+/* Dark-mode inner glass panel */
+body:not(.light-mode) #contact .contact-right .contact-info-card.skills-matrix-container {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+
+    width: 100% !important;
+    box-sizing: border-box !important;
+
+    padding: 2rem !important;
+
+    border: 1px solid rgba(180, 200, 230, 0.23) !important;
+    border-radius: 1.7rem !important;
+
+    background-color: rgba(8, 13, 22, 0.28) !important;
+    background-image: var(--home-glass-dark) !important;
+
+    backdrop-filter: blur(26px) saturate(145%) !important;
+    -webkit-backdrop-filter: blur(26px) saturate(145%) !important;
+
+    box-shadow:
+        0 8px 21px rgba(0, 0, 0, 0.28),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.035) !important;
+}
+
+/* Light-mode inner glass panel */
+body.light-mode #contact .contact-right .contact-info-card.skills-matrix-container {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+
+    width: 100% !important;
+    box-sizing: border-box !important;
+
+    padding: 2rem !important;
+
+    border: 1px solid rgba(0, 0, 0, 0.18) !important;
+    border-radius: 1.7rem !important;
+
+    background-color: rgba(255, 255, 255, 0.28) !important;
+    background-image: var(--home-glass-light) !important;
+
+    backdrop-filter: blur(26px) saturate(145%) !important;
+    -webkit-backdrop-filter: blur(26px) saturate(145%) !important;
+
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.08),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.45) !important;
+}
+
+/* Keep the content inside the glass panel transparent */
+#contact .contact-right .contact-info-card>.skills-glass-overlay-card {
+    position: relative !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+
+    width: 100% !important;
+    gap: 2rem !important;
+
+    padding: 0 !important;
+
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+
+/* ================================================================
+   10. RESPONSIVE SAFETY
+   ================================================================ */
+
+@media (max-width: 768px) {
+
+    /* Keep contact info panel within the outer box */
+    #contact .contact-right .contact-info-card.skills-matrix-container {
+        width: 100% !important;
+        padding: 1.6rem !important;
+    }
+
+    #contact .contact-right .contact-info-card>.skills-glass-overlay-card {
+        gap: 1.8rem !important;
+    }
+}
+
+
+/* ================================================================
+   11. ACCESSIBILITY — REDUCED MOTION
+   ================================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #home .home-sci a,
+    #projects .project-links a.project-btn,
+    #projects a.archive-btn {
+        transition: none !important;
+    }
+}
+
+/* ================================================================
+   LATEST DESKTOP REFINEMENTS — ONLY THE REQUESTED CHANGES
+   ================================================================ */
+
+
+/* ================================================================
+   1. HOME — DOWNLOAD RÉSUMÉ
+   Slightly wider, same left alignment as Let's Talk.
+   Move Résumé + social icons very slightly downward.
+   DESKTOP ONLY.
+   ================================================================ */
+
+@media (min-width: 769px) {
+
+    #home .home-sci {
+        bottom: 3.8rem !important;
+    }
+
+    #home .home-sci a.download-resume {
+        width: 15.4rem !important;
+        min-width: 15.4rem !important;
+        max-width: 15.4rem !important;
+        height: 5rem !important;
+
+        box-sizing: border-box !important;
+    }
+}
+
+/* Keep the résumé left border aligned with Let's Talk
+   on medium desktop and tablet-sized screens. */
+@media (min-width: 769px) and (max-width: 991px) {
+    #home .home-sci {
+        left: 4% !important;
+    }
+}
+
+/* Larger desktop screens use the homepage's 9% alignment. */
+@media (min-width: 992px) {
+    #home .home-sci {
+        left: 9% !important;
+    }
+}
+
+
+/* ================================================================
+   2. CERTIFICATIONS — DESKTOP ONLY
+   Left-aligned title, logo immediately after title,
+   year at the far right, all on one line.
+   Remove the extra bullet before the title row.
+   Main homepage only — certificates.html untouched.
+   ================================================================ */
+
+@media (min-width: 769px) {
+
+    body:has(#home) #certifications .project-text-details>h3 {
+        position: relative !important;
+
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+
+        align-items: center !important;
+        justify-content: flex-start !important;
+
+        width: 100% !important;
+        min-width: 0 !important;
+
+        gap: 0.7rem !important;
+        padding: 0 !important;
+        margin: 0 0 1.5rem !important;
+
+        text-align: left !important;
+        white-space: nowrap !important;
+
+        /* Slightly responsive so longer certificate titles fit */
+        font-size: clamp(1.45rem, 1.6vw, 2.2rem) !important;
+    }
+
+    /* Keep exactly ONE bullet at the left of the title */
+    body:has(#home) #certifications .project-text-details>h3::before {
+        content: "•" !important;
+
+        position: static !important;
+        display: inline-flex !important;
+
+        align-items: center !important;
+        justify-content: center !important;
+
+        flex: 0 0 auto !important;
+
+        margin: 0 !important;
+        padding: 0 !important;
+
+        font-size: 1.8rem !important;
+        line-height: 1 !important;
+    }
+
+    /* Remove the additional bullet before the title text */
+    body:has(#home) #certifications .cert-title-row::before {
+        content: none !important;
+        display: none !important;
+    }
+
+    /* Title + issuer logo stay together on one line */
+    body:has(#home) #certifications .cert-title-row {
+        position: static !important;
+
+        display: inline-flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+
+        align-items: center !important;
+        justify-content: flex-start !important;
+
+        flex: 0 1 auto !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+
+        width: auto !important;
+        padding: 0 !important;
+        margin: 0 !important;
+
+        gap: 0.65rem !important;
+
+        text-align: left !important;
+        white-space: nowrap !important;
+    }
+
+    /* Certificate title stays on the left */
+    body:has(#home) #certifications .cert-title-row>span:first-child {
+        display: inline-block !important;
+
+        flex: 0 1 auto !important;
+        min-width: 0 !important;
+
+        width: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+
+        text-align: left !important;
+        white-space: nowrap !important;
+    }
+
+    /* Logo immediately follows the title */
+    body:has(#home) #certifications .cert-title-row .issuer-badge {
+        position: static !important;
+
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+
+        flex: 0 0 auto !important;
+
+        margin: 0 !important;
+        transform: none !important;
+    }
+
+    /* Year moves to the far right on the SAME line */
+    body:has(#home) #certifications .project-text-details>h3>.project-year {
+        position: static !important;
+
+        display: inline-block !important;
+
+        flex: 0 0 auto !important;
+        margin-left: auto !important;
+        margin-right: 0 !important;
+
+        padding: 0 !important;
+
+        float: none !important;
+        order: initial !important;
+
+        text-align: right !important;
+        white-space: nowrap !important;
+        line-height: 1.2 !important;
+    }
+}
+
+
+/* ================================================================
+   3. WRITINGS — DESKTOP ONLY
+   Restore left-aligned article titles.
+   Keep the year at the far right.
+   Mobile layout remains unchanged.
+   ================================================================ */
+
+@media (min-width: 769px) {
+
+    #blog .project-content>h3 {
+        position: relative !important;
+
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+
+        align-items: center !important;
+        justify-content: flex-start !important;
+
+        width: 100% !important;
+        box-sizing: border-box !important;
+
+        padding: 0 !important;
+        margin-bottom: 1.5rem !important;
+
+        text-align: left !important;
+    }
+
+    /* Keep the original bullet on the left */
+    #blog .project-content>h3::before {
+        position: static !important;
+        display: inline-flex !important;
+
+        flex: 0 0 auto !important;
+
+        margin: 0 1rem 0 0 !important;
+    }
+
+    /* Keep the year on the far right */
+    #blog .project-content>h3>.project-year {
+        position: static !important;
+
+        display: inline-block !important;
+
+        float: none !important;
+        margin-left: auto !important;
+        margin-right: 0 !important;
+
+        white-space: nowrap !important;
+        text-align: right !important;
+    }
+}
+
+
+/* ================================================================
+   4. CONTACT — DIM THE INNER GLASS PANEL VERY SLIGHTLY
+   Dark mode only. Text and icons remain unaffected.
+   ================================================================ */
+
+body:not(.light-mode) #contact .contact-right .contact-info-card.skills-matrix-container {
+    background-color: rgba(8, 13, 22, 0.36) !important;
+}
+
+
+/* ================================================================
+   5. PROJECTS — TINY FONT INCREASE
+   Keep Live Site and GitHub button dimensions unchanged.
+   ================================================================ */
+
+/* Desktop */
+@media (min-width: 769px) {
+
+    #projects .project-links>a.project-btn {
+        font-size: 1.7rem !important;
+    }
+}
+
+/* Mobile — smaller increase to preserve the single row */
+@media (max-width: 768px) {
+
+    #projects .project-links>a.project-btn {
+        font-size: 1.55rem !important;
+    }
+}
+
+@media (max-width: 390px) {
+
+    #projects .project-links>a.project-btn {
+        font-size: 1.45rem !important;
+    }
+}
+
+
+/* ================================================================
+   6. PROJECT ARCHIVE BUTTON — SLIGHTLY WIDER
+   Keep its height unchanged.
+   ================================================================ */
+
+#projects a.archive-btn {
+    width: 15.7rem !important;
+    min-width: 15.7rem !important;
+    max-width: 15.7rem !important;
+
+    height: 5rem !important;
+    box-sizing: border-box !important;
+}
+
+/* Keep the wider button centered on mobile too */
+@media (max-width: 768px) {
+
+    #projects a.archive-btn {
+        width: 15.7rem !important;
+        min-width: 15.7rem !important;
+        max-width: 15.7rem !important;
+    }
+}
+
+
+/* ================================================================
+   7. PROJECT-ARCHIVE PAGE — CENTER PROJECT TITLES
+   Preserve bullet on the left and year on the right.
+   Uses the existing .archive-section class in your stylesheet.
+   ================================================================ */
+
+/* Center the archive page's main heading */
+.archive-section>.heading,
+.archive-section .heading {
+    text-align: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+/* Center individual archive project titles */
+.archive-section .project-content>h3 {
+    position: relative !important;
+
+    display: block !important;
+    width: 100% !important;
+
+    box-sizing: border-box !important;
+
+    padding-left: 5rem !important;
+    padding-right: 5rem !important;
+
+    text-align: center !important;
+}
+
+/* Preserve the existing bullet at the far left */
+.archive-section .project-content>h3::before {
+    position: absolute !important;
+
+    left: 0.2rem !important;
+    top: 0.05em !important;
+
+    margin: 0 !important;
+}
+
+/* Keep archive project years at the far right */
+.archive-section .project-content>h3>.project-year {
+    position: absolute !important;
+
+    top: 0 !important;
+    right: 0 !important;
+
+    display: inline-block !important;
+
+    float: none !important;
+    margin: 0 !important;
+
+    white-space: nowrap !important;
+    text-align: right !important;
+}
+
+/* ================================================================
+   LATEST FIXES — ONLY THE ITEMS IN THE MOST RECENT REQUEST
+   ================================================================ */
+
+
+/* ================================================================
+   1. DOWNLOAD RÉSUMÉ — DESKTOP ONLY
+   Slightly increase width.
+   ================================================================ */
+
+@media (min-width: 769px) {
+
+    #home .home-sci a.download-resume {
+        width: 16rem !important;
+        min-width: 16rem !important;
+        max-width: 16rem !important;
+
+        box-sizing: border-box !important;
+    }
+}
+
+
+/* ================================================================
+   2. DOWNLOAD RÉSUMÉ — MOBILE ONLY
+   Align its left border exactly with Let's Talk.
+   Increase height slightly and preserve the single row.
+   ================================================================ */
+
+@media (max-width: 520px) {
+
+    /* Both rows use exactly the same width and left alignment */
+    #home .home-content .btn-box,
+    #home .home-sci {
+        width: min(34.5rem, 100%) !important;
+        max-width: 34.5rem !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        box-sizing: border-box !important;
+    }
+
+    #home .home-sci {
+        position: relative !important;
+
+        top: auto !important;
+        right: auto !important;
+        bottom: auto !important;
+        left: auto !important;
+
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+
+        align-items: center !important;
+        justify-content: flex-start !important;
+
+        /* Remove the extra left offset */
+        padding: 0 !important;
+        transform: none !important;
+
+        gap: 0.35rem !important;
+        margin-top: 1.7rem !important;
+    }
+
+    #home .home-sci a.download-resume {
+        height: 5.2rem !important;
+
+        margin-left: 0 !important;
+        flex-shrink: 0 !important;
+        white-space: nowrap !important;
+    }
+
+    /* Preserve the existing social icon sizes and one-row layout */
+    #home .home-sci a:not(.download-resume) {
+        flex-shrink: 0 !important;
+    }
+
+    #home .home-sci span.animate {
+        display: none !important;
+    }
+}
+
+@media (max-width: 360px) {
+
+    #home .home-sci {
+        padding: 0 !important;
+        gap: 0.2rem !important;
+    }
+}
+
+
+/* ================================================================
+   3. PROJECTS — DESKTOP TITLES LEFT-ALIGNED
+   Nocturne, Monex, Mergy.
+   Years remain on the right.
+   ================================================================ */
+
+@media (min-width: 769px) {
+
+    #projects .project-text-details>h3 {
+        position: relative !important;
+
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+
+        align-items: center !important;
+        justify-content: flex-start !important;
+
+        width: 100% !important;
+        box-sizing: border-box !important;
+
+        padding: 0 !important;
+        margin: 0 0 1.5rem !important;
+
+        text-align: left !important;
+    }
+
+    /* Keep the existing bullet at the left */
+    #projects .project-text-details>h3::before {
+        position: static !important;
+        display: inline-flex !important;
+
+        flex: 0 0 auto !important;
+        margin: 0 0.8rem 0 0 !important;
+    }
+
+    /* Keep the year on the right */
+    #projects .project-text-details>h3>.project-year {
+        position: static !important;
+
+        display: inline-block !important;
+        float: none !important;
+
+        margin-left: auto !important;
+        margin-right: 2.5rem !important;
+
+        white-space: nowrap !important;
+        text-align: right !important;
+    }
+}
+
+
+/* ================================================================
+   4. PROJECT ARCHIVE BUTTON — DESKTOP ONLY
+   Slightly wider, same height.
+   ================================================================ */
+
+@media (min-width: 769px) {
+
+    #projects a.archive-btn {
+        width: 16.5rem !important;
+        min-width: 16.5rem !important;
+        max-width: 16.5rem !important;
+
+        height: 5rem !important;
+        box-sizing: border-box !important;
+    }
+}
+
+
+/* ================================================================
+   5. HOMEPAGE CERTIFICATIONS — DESKTOP ONLY
+   Title left, logo immediately after title,
+   year right-aligned to the horizontal divider.
+   Keep the existing single bullet at the left.
+   ================================================================ */
+
+@media (min-width: 769px) {
+
+    body:has(#home) #certifications .project-text-details>h3 {
+        position: relative !important;
+
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+
+        align-items: center !important;
+        justify-content: flex-start !important;
+
+        width: 100% !important;
+        min-width: 0 !important;
+
+        padding: 0 !important;
+        margin: 0 0 1.5rem !important;
+
+        gap: 0.7rem !important;
+        text-align: left !important;
+        white-space: normal !important;
+    }
+
+    /* Preserve exactly one bullet before the certificate title */
+    body:has(#home) #certifications .project-text-details>h3::before {
+        content: "•" !important;
+
+        position: static !important;
+        display: inline-flex !important;
+
+        flex: 0 0 auto !important;
+
+        margin: 0 0.2rem 0 0 !important;
+        padding: 0 !important;
+
+        font-size: 1.8rem !important;
+        line-height: 1 !important;
+    }
+
+    /* Keep title and its logo together */
+    body:has(#home) #certifications .cert-title-row {
+        position: static !important;
+
+        display: inline-flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+
+        align-items: center !important;
+        justify-content: flex-start !important;
+
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+
+        flex: 0 1 auto !important;
+
+        margin: 0 !important;
+        padding: 0 !important;
+        gap: 0.65rem !important;
+
+        text-align: left !important;
+    }
+
+    /* Allow long titles to wrap instead of overlapping the logo */
+    body:has(#home) #certifications .cert-title-row>span:first-child {
+        display: inline-block !important;
+
+        width: auto !important;
+        min-width: 0 !important;
+
+        flex: 0 1 auto !important;
+
+        margin: 0 !important;
+        padding: 0 !important;
+
+        white-space: normal !important;
+        text-align: left !important;
+    }
+
+    /* Logo follows the end of the title */
+    body:has(#home) #certifications .cert-title-row .issuer-badge {
+        position: static !important;
+
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+
+        flex: 0 0 auto !important;
+
+        margin: 0 !important;
+        transform: none !important;
+    }
+
+    body:has(#home) #certifications .cert-title-row .issuer-badge img {
+        display: block !important;
+        object-fit: contain !important;
+        margin: 0 !important;
+    }
+
+    /* Move the year slightly left, aligned with the separator */
+    body:has(#home) #certifications .project-text-details>h3>.project-year {
+        position: static !important;
+
+        display: inline-block !important;
+        float: none !important;
+
+        flex: 0 0 auto !important;
+
+        margin-left: auto !important;
+        margin-right: 2.5rem !important;
+        padding: 0 !important;
+
+        white-space: nowrap !important;
+        text-align: right !important;
+    }
+}
+
+
+/* ================================================================
+   6. CERTIFICATES.HTML — DESKTOP ONLY
+   Remove the extra heading bullet.
+   Title left, logo after title, year at the far right.
+   Mobile remains unchanged.
+   ================================================================ */
+
+@media (min-width: 769px) {
+
+    /* This page uses .certifications without the homepage #home */
+    body:not(:has(#home)) .certifications .project-text-details>h3 {
+        position: relative !important;
+
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) auto auto !important;
+
+        align-items: center !important;
+        justify-content: stretch !important;
+
+        width: 100% !important;
+        min-width: 0 !important;
+
+        box-sizing: border-box !important;
+
+        padding: 0 !important;
+        margin: 0 0 1.5rem !important;
+
+        gap: 0.75rem !important;
+
+        text-align: left !important;
+        white-space: normal !important;
+    }
+
+    /* Remove the unwanted bullet above the title */
+    body:not(:has(#home)) .certifications .project-text-details>h3::before,
+    body:not(:has(#home)) .certifications .project-content h3::before {
+        content: none !important;
+        display: none !important;
+    }
+
+    /* Remove any old heading reveal dot or overlay */
+    body:not(:has(#home)) .certifications .project-text-details>h3>.animate,
+    body:not(:has(#home)) .certifications .project-text-details>h3>.animate.scroll {
+        display: none !important;
+        animation: none !important;
+        transition: none !important;
+    }
+
+    /* If the issuer logo is inside the heading, place it after the title */
+    body:not(:has(#home)) .certifications .project-text-details>h3 .issuer-badge,
+    body:not(:has(#home)) .certifications .project-text-details>h3>img,
+    body:not(:has(#home)) .certifications .project-text-details>h3>svg,
+    body:not(:has(#home)) .certifications .project-text-details>h3>.hof-official-logo {
+        grid-column: 2 !important;
+        grid-row: 1 !important;
+
+        position: static !important;
+
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+
+        width: auto !important;
+        max-width: 2.8rem !important;
+        max-height: 2.8rem !important;
+
+        margin: 0 !important;
+        transform: none !important;
+
+        object-fit: contain !important;
+        justify-self: start !important;
+    }
+
+    /* Year at the far right, aligned with the separator */
+    body:not(:has(#home)) .certifications .project-text-details>h3>.project-year {
+        grid-column: 3 !important;
+        grid-row: 1 !important;
+
+        display: inline-block !important;
+
+        position: static !important;
+        float: none !important;
+
+        width: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+
+        justify-self: end !important;
+        text-align: right !important;
+        white-space: nowrap !important;
+    }
+
+    /* Keep nested logo images correctly sized */
+    body:not(:has(#home)) .certifications .project-text-details>h3 .issuer-badge img {
+        display: block !important;
+
+        max-width: 2.5rem !important;
+        max-height: 2.5rem !important;
+
+        object-fit: contain !important;
+        margin: 0 !important;
+    }
+}
+
+
+/* ================================================================
+   7. CONTACT — INNER GLASS BOX A LITTLE DIMMER
+   Dark mode only.
+   ================================================================ */
+
+body:not(.light-mode) #contact .contact-right .contact-info-card.skills-matrix-container {
+    background-color: rgba(8, 13, 22, 0.46) !important;
+}
+
+/* ================================================================
+   CERTIFICATES + PROJECT ARCHIVE — DESKTOP REPAIR ONLY
+   Mobile layouts intentionally unchanged.
+   ================================================================ */
+
+
+/* ================================================================
+   1. MAIN HOMEPAGE CERTIFICATIONS
+   Bullet | Full title | Logo | Year at far right
+   Keep the title and logo on one line.
+   ================================================================ */
+
+@media (min-width: 769px) {
+
+    /* Give the text column its full available width */
+    body:has(#home) #certifications .project-grid {
+        grid-template-columns: 150px minmax(0, 1fr) !important;
+    }
+
+    body:has(#home) #certifications .project-text-details {
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    /* One horizontal heading row */
+    body:has(#home) #certifications .project-text-details>h3 {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+
+        width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+
+        padding: 0 !important;
+        margin: 0 0 1.5rem !important;
+        gap: 0.65rem !important;
+
+        text-align: left !important;
+        white-space: nowrap !important;
+    }
+
+    /* Keep exactly one bullet before the title */
+    body:has(#home) #certifications .project-text-details>h3::before {
+        content: "•" !important;
+        position: static !important;
+        display: inline-flex !important;
+
+        flex: 0 0 auto !important;
+        margin: 0 0.15rem 0 0 !important;
+
+        font-size: 1.8rem !important;
+        line-height: 1 !important;
+    }
+
+    /* No additional bullet inside the title row */
+    body:has(#home) #certifications .cert-title-row::before {
+        content: none !important;
+        display: none !important;
+    }
+
+    /* Title and logo remain grouped together */
+    body:has(#home) #certifications .cert-title-row {
+        position: static !important;
+
+        display: inline-flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+
+        flex: 0 0 auto !important;
+        width: max-content !important;
+        max-width: none !important;
+        min-width: max-content !important;
+
+        margin: 0 !important;
+        padding: 0 !important;
+        gap: 0.65rem !important;
+
+        white-space: nowrap !important;
+    }
+
+    /* Prevent Gemini / Anthropic / YC titles from breaking into lines */
+    body:has(#home) #certifications .cert-title-row>span:first-child {
+        display: inline-block !important;
+
+        flex: 0 0 auto !important;
+        width: max-content !important;
+        min-width: max-content !important;
+
+        margin: 0 !important;
+        padding: 0 !important;
+
+        white-space: nowrap !important;
+        text-align: left !important;
+    }
+
+    /* Logo immediately after the title */
+    body:has(#home) #certifications .cert-title-row .issuer-badge {
+        position: static !important;
+
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+
+        width: 2.6rem !important;
+        min-width: 2.6rem !important;
+        height: 2.6rem !important;
+
+        flex: 0 0 2.6rem !important;
+
+        margin: 0 !important;
+        padding: 0 !important;
+        transform: none !important;
+    }
+
+    body:has(#home) #certifications .cert-title-row .issuer-badge img,
+    body:has(#home) #certifications .cert-title-row .issuer-badge svg {
+        display: block !important;
+
+        width: 2rem !important;
+        height: 2rem !important;
+
+        max-width: 2rem !important;
+        max-height: 2rem !important;
+
+        object-fit: contain !important;
+        margin: 0 !important;
+    }
+
+    /* Year stays on the same line, aligned to the divider's right edge */
+    body:has(#home) #certifications .project-text-details>h3>.project-year {
+        position: static !important;
+        display: inline-block !important;
+
+        flex: 0 0 auto !important;
+
+        margin-left: auto !important;
+        margin-right: 0 !important;
+        padding: 0 !important;
+
+        float: none !important;
+        order: initial !important;
+
+        text-align: right !important;
+        white-space: nowrap !important;
+    }
+}
+
+
+/* ================================================================
+   2. SEPARATE certificates.html PAGE
+   Remove the heading bullet.
+   Title | Issuer logo | Year at far right.
+   Logos are supplied using CSS because the inspected HTML
+   version has no issuer-logo elements in its certificate headings.
+   ================================================================ */
+
+@media (min-width: 769px) {
+
+    body:not(:has(#home)) .certifications .project-grid {
+        grid-template-columns: 150px minmax(0, 1fr) !important;
+    }
+
+    body:not(:has(#home)) .certifications .project-text-details {
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    body:not(:has(#home)) .certifications .project-text-details>h3 {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+
+        width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+
+        padding: 0 !important;
+        margin: 0 0 1.5rem !important;
+        gap: 0.65rem !important;
+
+        font-size: clamp(1.4rem, 1vw, 1.7rem) !important;
+        line-height: 1.3 !important;
+
+        text-align: left !important;
+        white-space: nowrap !important;
+    }
+
+    /* Remove the unwanted bullet completely */
+    body:not(:has(#home)) .certifications .project-text-details>h3::before {
+        content: none !important;
+        display: none !important;
+    }
+
+    /* Remove any old reveal overlay in the heading */
+    body:not(:has(#home)) .certifications .project-text-details>h3>.animate,
+    body:not(:has(#home)) .certifications .project-text-details>h3>.animate.scroll {
+        display: none !important;
+        animation: none !important;
+        transition: none !important;
+    }
+
+    /* Title text remains left-aligned */
+    body:not(:has(#home)) .certifications .project-text-details>h3 {
+        text-align: left !important;
+    }
+
+    /* Logo comes directly after the title */
+    body:not(:has(#home)) .certifications .project-text-details>h3::after {
+        content: "" !important;
+
+        display: inline-block !important;
+        position: static !important;
+
+        order: 2 !important;
+
+        flex: 0 0 2.5rem !important;
+        width: 2.5rem !important;
+        min-width: 2.5rem !important;
+        height: 2.5rem !important;
+
+        margin: 0 0.25rem !important;
+        padding: 0 !important;
+
+        background-repeat: no-repeat !important;
+        background-position: center !important;
+        background-size: contain !important;
+
+        transform: none !important;
+    }
+
+    /* Google */
+    body:not(:has(#home)) .certifications .project-content>.project-grid:nth-of-type(1) .project-text-details>h3::after {
+        background-image: url("https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg") !important;
+    }
+
+    /* Anthropic */
+    body:not(:has(#home)) .certifications .project-content>.project-grid:nth-of-type(2) .project-text-details>h3::after {
+        background-image: url("https://cdn.simpleicons.org/anthropic/FFFFFF") !important;
+    }
+
+    /* Kaggle */
+    body:not(:has(#home)) .certifications .project-content>.project-grid:nth-of-type(3) .project-text-details>h3::after {
+        background-image: url("https://cdn.simpleicons.org/kaggle/20BEFF") !important;
+    }
+
+    /* Anthropic — Framework & Foundations */
+    body:not(:has(#home)) .certifications .project-content>.project-grid:nth-of-type(4) .project-text-details>h3::after {
+        background-image: url("https://cdn.simpleicons.org/anthropic/FFFFFF") !important;
+    }
+
+    /* Y Combinator */
+    body:not(:has(#home)) .certifications .project-content>.project-grid:nth-of-type(5) .project-text-details>h3::after {
+        background-image: url("https://cdn.simpleicons.org/ycombinator/F26522") !important;
+    }
+
+    /* Put year at far right on the same line */
+    body:not(:has(#home)) .certifications .project-text-details>h3>.project-year {
+        position: static !important;
+
+        display: inline-block !important;
+        order: 3 !important;
+
+        flex: 0 0 auto !important;
+
+        margin-left: auto !important;
+        margin-right: 0 !important;
+        padding: 0 !important;
+
+        float: none !important;
+
+        text-align: right !important;
+        white-space: nowrap !important;
+    }
+}
+
+/* Make the generated Anthropic logo visible in light mode too */
+@media (min-width: 769px) {
+
+    body.light-mode:not(:has(#home)) .certifications .project-content>.project-grid:nth-of-type(2) .project-text-details>h3::after,
+    body.light-mode:not(:has(#home)) .certifications .project-content>.project-grid:nth-of-type(4) .project-text-details>h3::after {
+        filter: invert(1) !important;
+    }
+}
+
+
+/* ================================================================
+   3. PROJECT ARCHIVE — DESKTOP TITLES LEFT-ALIGNED
+   Keep the bullet on the left and the year on the right.
+   Mobile centering remains unchanged.
+   ================================================================ */
+
+@media (min-width: 769px) {
+
+    .archive-section .project-grid .project-content>h3 {
+        position: relative !important;
+
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+
+        align-items: center !important;
+        justify-content: flex-start !important;
+
+        width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+
+        padding: 0 !important;
+        margin: 0 0 1.5rem !important;
+
+        text-align: left !important;
+        white-space: nowrap !important;
+    }
+
+    /* Keep the existing bullet before each project title */
+    .archive-section .project-grid .project-content>h3::before {
+        position: static !important;
+        display: inline-flex !important;
+
+        flex: 0 0 auto !important;
+        margin: 0 0.8rem 0 0 !important;
+    }
+
+    /* Push the year to the right */
+    .archive-section .project-grid .project-content>h3>.project-year {
+        position: static !important;
+
+        display: inline-block !important;
+        float: none !important;
+
+        flex: 0 0 auto !important;
+
+        margin-left: auto !important;
+        margin-right: 0 !important;
+
+        white-space: nowrap !important;
+        text-align: right !important;
+    }
+}
+
+/* ================================================================
+   FINAL CERTIFICATE DESKTOP FIX
+   Main page + certificates.html
+   Mobile layout remains untouched.
+   ================================================================ */
+
+
+/* ================================================================
+   A. MAIN HOMEPAGE CERTIFICATIONS
+   Bullet | Title | Logo immediately after title | Year at right
+   ================================================================ */
+
+@media (min-width: 769px) {
+
+    body:has(#home) #certifications .project-text-details>h3 {
+        display: grid !important;
+        grid-template-columns: auto minmax(0, 1fr) auto !important;
+
+        align-items: center !important;
+        justify-content: stretch !important;
+
+        width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+
+        gap: 0.7rem !important;
+        padding: 0 !important;
+        margin: 0 0 1.5rem !important;
+
+        font-size: 2.1rem !important;
+        line-height: 1.3 !important;
+        text-align: left !important;
+    }
+
+    /* Exactly one bullet */
+    body:has(#home) #certifications .project-text-details>h3::before {
+        content: "•" !important;
+        display: inline-block !important;
+
+        grid-column: 1 !important;
+        grid-row: 1 !important;
+
+        position: static !important;
+        margin: 0 !important;
+
+        font-size: 1.8rem !important;
+        line-height: 1 !important;
+    }
+
+    /* Title and logo grouped together */
+    body:has(#home) #certifications .cert-title-row {
+        grid-column: 2 !important;
+        grid-row: 1 !important;
+
+        display: inline-flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+
+        align-items: center !important;
+        justify-content: flex-start !important;
+
+        width: max-content !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+
+        margin: 0 !important;
+        padding: 0 !important;
+        gap: 0.55rem !important;
+
+        white-space: nowrap !important;
+        text-align: left !important;
+    }
+
+    body:has(#home) #certifications .cert-title-row::before {
+        content: none !important;
+        display: none !important;
+    }
+
+    /* Certificate title */
+    body:has(#home) #certifications .cert-title-row>span:first-child {
+        display: inline-block !important;
+
+        flex: 0 1 auto !important;
+        width: auto !important;
+        min-width: 0 !important;
+
+        margin: 0 !important;
+        padding: 0 !important;
+
+        font-size: 2.1rem !important;
+        white-space: nowrap !important;
+        text-align: left !important;
+    }
+
+    /* Logo immediately after title */
+    body:has(#home) #certifications .cert-title-row .issuer-badge {
+        position: static !important;
+
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+
+        width: 2.6rem !important;
+        min-width: 2.6rem !important;
+        height: 2.6rem !important;
+
+        flex: 0 0 2.6rem !important;
+
+        margin: 0 !important;
+        padding: 0 !important;
+        transform: none !important;
+    }
+
+    body:has(#home) #certifications .cert-title-row .issuer-badge img,
+    body:has(#home) #certifications .cert-title-row .issuer-badge svg {
+        display: block !important;
+
+        width: 2rem !important;
+        height: 2rem !important;
+
+        max-width: 2rem !important;
+        max-height: 2rem !important;
+
+        object-fit: contain !important;
+        margin: 0 !important;
+    }
+
+    /* Year — always visible, at the far right */
+    body:has(#home) #certifications .project-text-details>h3>.project-year {
+        grid-column: 3 !important;
+        grid-row: 1 !important;
+
+        display: inline-block !important;
+        position: static !important;
+
+        justify-self: end !important;
+
+        width: max-content !important;
+        margin: 0 !important;
+        padding: 0 !important;
+
+        float: none !important;
+
+        font-size: 2rem !important;
+        font-weight: 600 !important;
+
+        visibility: visible !important;
+        opacity: 1 !important;
+
+        text-align: right !important;
+        white-space: nowrap !important;
+    }
+}
+
+
+/* ================================================================
+   B. SEPARATE certificates.html PAGE
+   Title | Logo immediately after title | Year at right
+   Remove the extra bullet and the unwanted vertical separator.
+   ================================================================ */
+
+@media (min-width: 769px) {
+
+    body:not(:has(#home)) .certifications .project-grid {
+        grid-template-columns: 150px minmax(0, 1fr) !important;
+    }
+
+    body:not(:has(#home)) .certifications .project-text-details {
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    body:not(:has(#home)) .certifications .project-text-details>h3 {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) 2.4rem auto !important;
+
+        align-items: center !important;
+        justify-content: stretch !important;
+
+        width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+
+        gap: 0.55rem !important;
+        padding: 0 !important;
+        margin: 0 0 1.5rem !important;
+
+        font-size: 1.9rem !important;
+        line-height: 1.35 !important;
+
+        text-align: left !important;
+        white-space: normal !important;
+    }
+
+    /* Remove the bullet from certificates.html */
+    body:not(:has(#home)) .certifications .project-text-details>h3::before,
+    body:not(:has(#home)) .certifications .project-content h3::before {
+        content: none !important;
+        display: none !important;
+    }
+
+    /* Remove the old animated heading overlay */
+    body:not(:has(#home)) .certifications .project-text-details>h3>.animate,
+    body:not(:has(#home)) .certifications .project-text-details>h3>.animate.scroll {
+        display: none !important;
+        content: none !important;
+        animation: none !important;
+        transition: none !important;
+    }
+
+    /* Logo slot: no vertical line, no border, no extra decoration */
+    body:not(:has(#home)) .certifications .project-text-details>h3::after {
+        content: "" !important;
+
+        display: block !important;
+        grid-column: 2 !important;
+        grid-row: 1 !important;
+
+        position: static !important;
+
+        width: 2.4rem !important;
+        min-width: 2.4rem !important;
+        height: 2.4rem !important;
+
+        margin: 0 !important;
+        padding: 0 !important;
+
+        border: none !important;
+        outline: none !important;
+        box-shadow: none !important;
+
+        background-color: transparent !important;
+        background-image: none !important;
+        background-position: center !important;
+        background-repeat: no-repeat !important;
+        background-size: contain !important;
+
+        transform: none !important;
+    }
+
+    /* Google — certificate 1 */
+    body:not(:has(#home)) .certifications .project-content>.project-grid:nth-of-type(1) .project-text-details>h3::after {
+        background-image: url("https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg") !important;
+    }
+
+    /* Anthropic — certificate 2 */
+    body:not(:has(#home)) .certifications .project-content>.project-grid:nth-of-type(2) .project-text-details>h3::after {
+        background-image: url("https://cdn.simpleicons.org/anthropic/FFFFFF") !important;
+    }
+
+    /* Kaggle — certificate 3 */
+    body:not(:has(#home)) .certifications .project-content>.project-grid:nth-of-type(3) .project-text-details>h3::after {
+        background-image: url("https://cdn.simpleicons.org/kaggle/20BEFF") !important;
+    }
+
+    /* Anthropic — Framework & Foundations */
+    body:not(:has(#home)) .certifications .project-content>.project-grid:nth-of-type(4) .project-text-details>h3::after {
+        background-image: url("https://cdn.simpleicons.org/anthropic/FFFFFF") !important;
+    }
+
+    /* Y Combinator — certificate 5 */
+    body:not(:has(#home)) .certifications .project-content>.project-grid:nth-of-type(5) .project-text-details>h3::after {
+        background-image: url("https://cdn.simpleicons.org/ycombinator/F26522") !important;
+    }
+
+    /* Year at the far right */
+    body:not(:has(#home)) .certifications .project-text-details>h3>.project-year {
+        display: inline-block !important;
+
+        grid-column: 3 !important;
+        grid-row: 1 !important;
+
+        position: static !important;
+        justify-self: end !important;
+
+        width: max-content !important;
+        margin: 0 !important;
+        padding: 0 !important;
+
+        float: none !important;
+
+        font-size: 2rem !important;
+        font-weight: 600 !important;
+
+        visibility: visible !important;
+        opacity: 1 !important;
+
+        text-align: right !important;
+        white-space: nowrap !important;
+    }
+}
+
+/* ================================================================
+   CERTIFICATES.HTML — FINAL DESKTOP TITLE + LOGO ALIGNMENT
+   Logo immediately after title; year stays at far right.
+   Remove stray vertical line and duplicate logo.
+   Mobile is untouched.
+   ================================================================ */
+
+@media (min-width: 769px) {
+
+    /* Make each heading a single horizontal row */
+    body:not(:has(#home)) .certifications .project-text-details>h3 {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+
+        width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+
+        padding: 0 !important;
+        margin: 0 0 1.5rem !important;
+
+        font-size: 1.9rem !important;
+        line-height: 1.35 !important;
+        text-align: left !important;
+        white-space: nowrap !important;
+
+        border: none !important;
+    }
+
+    /* Remove the bullet from this separate certificates page */
+    body:not(:has(#home)) .certifications .project-text-details>h3::before {
+        content: none !important;
+        display: none !important;
+    }
+
+    /* Remove old inline issuer badges to prevent duplicate logos */
+    body:not(:has(#home)) .certifications .project-text-details>h3 .issuer-badge {
+        display: none !important;
+    }
+
+    /* Remove old animated elements causing the vertical line */
+    body:not(:has(#home)) .certifications .project-text-details>h3 .animate,
+    body:not(:has(#home)) .certifications .project-text-details>h3 .animate.scroll {
+        display: none !important;
+        content: none !important;
+        animation: none !important;
+        transition: none !important;
+    }
+
+    /* Logo appears directly after the title text */
+    body:not(:has(#home)) .certifications .project-text-details>h3::after {
+        content: "" !important;
+
+        display: inline-block !important;
+        position: static !important;
+
+        order: 2 !important;
+        flex: 0 0 2.3rem !important;
+
+        width: 2.3rem !important;
+        min-width: 2.3rem !important;
+        height: 2.3rem !important;
+
+        margin: 0 0.5rem !important;
+        padding: 0 !important;
+
+        border: none !important;
+        border-left: none !important;
+        border-right: none !important;
+        outline: none !important;
+        box-shadow: none !important;
+
+        background-color: transparent !important;
+        background-position: center !important;
+        background-repeat: no-repeat !important;
+        background-size: contain !important;
+
+        transform: none !important;
+    }
+
+    /* Google */
+    body:not(:has(#home)) .certifications .project-content>.project-grid:nth-of-type(1) .project-text-details>h3::after {
+        background-image: url("https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg") !important;
+    }
+
+    /* Anthropic */
+    body:not(:has(#home)) .certifications .project-content>.project-grid:nth-of-type(2) .project-text-details>h3::after {
+        background-image: url("https://cdn.simpleicons.org/anthropic/FFFFFF") !important;
+    }
+
+    /* Kaggle */
+    body:not(:has(#home)) .certifications .project-content>.project-grid:nth-of-type(3) .project-text-details>h3::after {
+        background-image: url("https://cdn.simpleicons.org/kaggle/20BEFF") !important;
+    }
+
+    /* Anthropic — Framework & Foundations */
+    body:not(:has(#home)) .certifications .project-content>.project-grid:nth-of-type(4) .project-text-details>h3::after {
+        background-image: url("https://cdn.simpleicons.org/anthropic/FFFFFF") !important;
+    }
+
+    /* Y Combinator */
+    body:not(:has(#home)) .certifications .project-content>.project-grid:nth-of-type(5) .project-text-details>h3::after {
+        background-image: url("https://cdn.simpleicons.org/ycombinator/F26522") !important;
+    }
+
+    /* Year stays at the far right */
+    body:not(:has(#home)) .certifications .project-text-details>h3>.project-year {
+        display: inline-block !important;
+        position: static !important;
+
+        order: 3 !important;
+        flex: 0 0 auto !important;
+
+        margin-left: auto !important;
+        margin-right: 0 !important;
+        padding: 0 !important;
+
+        float: none !important;
+        font-size: 2rem !important;
+        line-height: 1.2 !important;
+
+        white-space: nowrap !important;
+        text-align: right !important;
+    }
+}
