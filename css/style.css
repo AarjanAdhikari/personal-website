@@ -10709,3 +10709,97 @@ body:not(.light-mode) #contact .contact-right .contact-info-card.skills-matrix-c
         text-align: right !important;
     }
 }
+
+
+/* ==========================================================
+   HOME CTA / RESUME / SOCIAL ROW + FOOTER REVEAL
+   ========================================================== */
+
+#home .home-sci {
+    bottom: 2.4rem !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 1.1rem !important;
+    transform: none !important;
+}
+
+#home .home-sci a.download-resume {
+    width: 15rem !important;
+    min-width: 15rem !important;
+    height: 5rem !important;
+    padding: 0 1.4rem !important;
+    font-size: 1.55rem !important;
+    border-radius: 3rem !important;
+    flex-shrink: 0 !important;
+}
+
+#home .home-sci a:not(.download-resume) {
+    width: 48px !important;
+    height: 48px !important;
+    flex-shrink: 0 !important;
+}
+
+#home .home-sci a:not(.download-resume) i {
+    font-size: 2.5rem !important;
+}
+
+@media (max-width: 520px) {
+    body:has(#home) #home .home-sci,
+    #home .home-sci {
+        bottom: 2.2rem !important;
+        left: 4% !important;
+        right: 4% !important;
+        gap: 0.65rem !important;
+        flex-wrap: nowrap !important;
+        justify-content: flex-start !important;
+        transform: none !important;
+    }
+
+    body:has(#home) #home .home-sci a.download-resume,
+    #home .home-sci a.download-resume {
+        width: auto !important;
+        min-width: 0 !important;
+        height: 4rem !important;
+        padding: 0 1rem !important;
+        font-size: 1.15rem !important;
+        border-radius: 2rem !important;
+        flex-shrink: 1 !important;
+    }
+
+    body:has(#home) #home .home-sci a:not(.download-resume),
+    #home .home-sci a:not(.download-resume) {
+        width: 3.8rem !important;
+        height: 3.8rem !important;
+        flex-shrink: 0 !important;
+    }
+
+    body:has(#home) #home .home-sci a:not(.download-resume) i,
+    #home .home-sci a:not(.download-resume) i {
+        font-size: 1.95rem !important;
+    }
+}
+
+.footer .footer-text,
+.footer .footer-iconTop {
+    opacity: 0;
+    transform: translateY(22px);
+}
+
+.footer .footer-text {
+    animation: cleanHomeReveal 4s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+}
+
+.footer .footer-iconTop {
+    animation: cleanHomeReveal 4s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .footer .footer-text,
+    .footer .footer-iconTop {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+    }
+}
