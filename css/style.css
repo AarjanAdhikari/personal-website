@@ -10711,92 +10711,155 @@ body:not(.light-mode) #contact .contact-right .contact-info-card.skills-matrix-c
 }
 
 /* =========================================================
-   FINAL HOME + FOOTER ADJUSTMENTS
+   HOME — DOWNLOAD RESUME + SOCIAL ICONS
+   FINAL REPLACEMENT
    ========================================================= */
 
+/* Download Resume: same dimensions as Let's Talk */
+#home .home-sci a.download-resume {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
 
-/* 1. DOWNLOAD RESUME — match Let's Talk button dimensions */
-
-.home-sci a.download-resume {
     width: 15rem !important;
-    height: 5rem !important;
     min-width: 15rem !important;
+    max-width: 15rem !important;
+    height: 5rem !important;
+
     box-sizing: border-box !important;
     border-radius: 3rem !important;
+    flex: 0 0 15rem !important;
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
+}
+
+/* Slightly enlarge social media circles */
+#home .home-sci a:not(.download-resume) {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: 3.8rem !important;
+    min-width: 3.8rem !important;
+    max-width: 3.8rem !important;
+    height: 3.8rem !important;
+
+    flex: 0 0 3.8rem !important;
     flex-shrink: 0 !important;
 }
 
-
-/* 2. SOCIAL ICONS — slightly larger */
-
-.home-sci a:not(.download-resume) {
-    width: 4.2rem !important;
-    height: 4.2rem !important;
-    min-width: 4.2rem !important;
-    flex-shrink: 0 !important;
-}
-
-.home-sci a:not(.download-resume) i {
-    font-size: 2.2rem !important;
+#home .home-sci a:not(.download-resume) i {
+    font-size: 2.1rem !important;
 }
 
 
-/* 3. MOBILE — resume + social icons on one line,
-      slightly lower, with aligned positioning */
+/* =========================================================
+   MOBILE — SAME LINE, SLIGHTLY LOWER
+   ========================================================= */
 
 @media (max-width: 520px) {
 
-    .home-sci {
-        position: absolute !important;
-        left: 9% !important;
-        right: 9% !important;
-        bottom: 2.8rem !important;
+    #home .home-sci {
+        position: relative !important;
+
+        top: auto !important;
+        right: auto !important;
+        bottom: auto !important;
+        left: auto !important;
 
         display: flex !important;
         flex-direction: row !important;
         flex-wrap: nowrap !important;
+
         align-items: center !important;
         justify-content: flex-start !important;
 
-        gap: 0.9rem !important;
-        width: auto !important;
-        transform: translateY(0) !important;
+        width: min(34.5rem, 100%) !important;
+        max-width: 34.5rem !important;
+
+        margin: 2.2rem auto 0 !important;
+        padding: 0 0 0 0.4rem !important;
+
+        gap: 0.35rem !important;
+        transform: translate(0.2rem, 0.3rem) !important;
+
+        box-sizing: border-box !important;
     }
 
-    .home-sci a.download-resume {
+    #home .home-sci a.download-resume {
         width: 15rem !important;
         min-width: 15rem !important;
+        max-width: 15rem !important;
         height: 5rem !important;
-        order: 1 !important;
+
+        flex: 0 0 15rem !important;
         margin: 0 !important;
     }
 
-    .home-sci a:not(.download-resume) {
-        width: 3.7rem !important;
-        min-width: 3.7rem !important;
-        height: 3.7rem !important;
-        order: 2 !important;
+    #home .home-sci a:not(.download-resume) {
+        width: 3.6rem !important;
+        min-width: 3.6rem !important;
+        max-width: 3.6rem !important;
+        height: 3.6rem !important;
+
+        flex: 0 0 3.6rem !important;
         margin: 0 !important;
     }
 
-    .home-sci a:not(.download-resume) i {
-        font-size: 1.8rem !important;
+    #home .home-sci a:not(.download-resume) i {
+        font-size: 2rem !important;
+    }
+
+    #home .home-sci span.animate {
+        display: none !important;
     }
 }
 
 
-/* 4. FOOTER — use the same reveal animation as other sections */
+/* Extra-small phones */
+@media (max-width: 360px) {
+    #home .home-sci {
+        gap: 0.2rem !important;
+        padding-left: 0.2rem !important;
+    }
 
-.footer .animate.scroll {
-    display: block !important;
-    transition: 1s ease !important;
-    transition-delay: calc(.3s / var(--i)) !important;
-    animation: none !important;
+    #home .home-sci a:not(.download-resume) {
+        width: 3.3rem !important;
+        min-width: 3.3rem !important;
+        max-width: 3.3rem !important;
+        height: 3.3rem !important;
+        flex-basis: 3.3rem !important;
+    }
+
+    #home .home-sci a:not(.download-resume) i {
+        font-size: 1.85rem !important;
+    }
 }
 
-.footer.show-animate .animate.scroll {
-    transition-delay: calc(.3s * var(--i)) !important;
-    width: 0 !important;
-    pointer-events: none !important;
-    z-index: -1 !important;
+
+/* =========================================================
+   FOOTER — MATCH THE DARK-MODE HOMEPAGE REVEAL ANIMATION
+   ========================================================= */
+
+body:not(.light-mode) .footer .footer-text,
+body:not(.light-mode) .footer .footer-iconTop {
+    opacity: 0;
+    translate: 0 2rem;
+    transition:
+        opacity 0.7s ease,
+        translate 0.7s ease;
+}
+
+body:not(.light-mode) .footer.show-animate .footer-text,
+body:not(.light-mode) .footer.show-animate .footer-iconTop {
+    opacity: 1;
+    translate: 0 0;
+}
+
+body:not(.light-mode) .footer.show-animate .footer-text {
+    transition-delay: 0.1s;
+}
+
+body:not(.light-mode) .footer.show-animate .footer-iconTop {
+    transition-delay: 0.2s;
 }
