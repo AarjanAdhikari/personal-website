@@ -10834,15 +10834,25 @@ body:not(.light-mode) #contact .contact-right .contact-info-card.skills-matrix-c
     }
 }
 
-/* Center ONLY the Kaggle preview item on desktop and mobile */
-.about-hof-wall .hof-preview-item.hof-preview-kaggle {
-    grid-column: 1 / -1;       
-    justify-self: center;      
-    margin-left: auto;        
-    margin-right: auto;
-    flex-basis: 100%;         
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+.about-hof-wall {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 1.6rem !important;
+    align-items: start !important;
 }
+
+.about-hof-wall .hof-preview-item {
+    grid-column: auto !important;
+    justify-self: stretch !important;
+    flex-basis: auto !important;
+    margin: 0 !important;
+}
+
+@media (max-width: 600px) {
+    .about-hof-wall {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 1.2rem !important;
+    }
+}
+
 
