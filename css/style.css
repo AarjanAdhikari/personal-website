@@ -10833,3 +10833,16 @@ body:not(.light-mode) #contact .contact-right .contact-info-card.skills-matrix-c
         white-space: nowrap !important;
     }
 }
+
+/* Center ONLY the Kaggle preview item on desktop and mobile */
+.about-hof-wall .hof-preview-item.hof-preview-kaggle {
+    grid-column: 1 / -1;       
+    justify-self: center;      
+    margin-left: auto;        
+    margin-right: auto;
+    flex-basis: 100%;         
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
